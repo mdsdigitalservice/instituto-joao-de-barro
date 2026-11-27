@@ -9,18 +9,20 @@ import "./globals.css";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { BotaoWhatsapp } from "@/components/BotaoWhatsapp";
+import { LeitorPdf } from "@/components/LeitorPdf";
 import { site } from "@/content/site";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://institutojoaodebarro.org.br";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL("https://institutojoaodebarro.org.br"),
   title: { default: `${site.nome} | ${site.slogan}`, template: `%s | ${site.nome}` },
   description: site.descricao,
+  // Versão em construção (/site): fora do Google até o lançamento.
+  robots: { index: false, follow: false },
+  icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
   openGraph: {
     title: site.nome,
     description: site.descricao,
-    images: ["/img/joao-de-barro.jpg"],
+    images: [{ url: "/img/og.jpg", width: 1200, height: 1200 }],
     locale: "pt_BR",
     type: "website",
   },
@@ -32,10 +34,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="pt-BR">
       <body>
+        <a className="pular" href="#conteudo">Pular para o conteúdo</a>
         <Cabecalho />
-        <main>{children}</main>
+        <main id="conteudo">{children}</main>
         <Rodape />
         <BotaoWhatsapp />
+        <LeitorPdf />
       </body>
     </html>
   );

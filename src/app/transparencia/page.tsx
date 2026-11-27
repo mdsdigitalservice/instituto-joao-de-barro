@@ -1,109 +1,108 @@
 import type { Metadata } from "next";
-import fs from "node:fs";
-import path from "node:path";
-import { CabecaPagina } from "@/components/CabecaPagina";
-import { documentos, parcerias } from "@/content/transparencia";
+import { DOCS, documentos, parcerias } from "@/content/transparencia";
 import { site } from "@/content/site";
+import { CabecaPagina } from "@/components/CabecaPagina";
+import { Baixar, Chevron, Olho } from "@/components/Icones";
 
 export const metadata: Metadata = {
   title: "Transparência",
-  description:
-    "Documentos oficiais do Instituto João de Barro (CNPJ, estatuto, atas e diretoria) e parcerias firmadas com o poder público.",
+  description: "Documentos oficiais do Instituto João de Barro e parcerias com o poder público, com extratos e publicações oficiais.",
 };
 
-export const revalidate = 3600;
-
-const brl = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const data = (d: string) => (d ? d.split("-").reverse().join("/") : "—");
-
-function tamanho(arquivo: string) {
-  try {
-    const bytes = fs.statSync(path.join(process.cwd(), "public", arquivo)).size;
-    return bytes > 1024 * 1024 ? `${(bytes / 1024 / 1024).toFixed(1).replace(".", ",")} MB` : `${Math.round(bytes / 1024)} KB`;
-  } catch {
-    return "";
-  }
-}
+const HOJE = new Date().toISOString().slice(0, 10);
+const br = (d: string) => d.split("-").reverse().join("/");
 
 export default function Transparencia() {
-  const hoje = new Date().toISOString().slice(0, 10);
-  const lista = [...parcerias].sort((a, b) => b.inicio.localeCompare(a.inicio));
-  const docs = documentos;
-
   return (
     <>
       <CabecaPagina
         eyebrow="Transparência"
-        titulo={<>Documentos <em>oficiais</em></>}
-        texto="O Instituto João de Barro torna públicos seus documentos de constituição, a composição da diretoria e as parcerias firmadas com o poder público, para que qualquer pessoa possa consultar como a entidade está organizada e como presta contas."
+        titulo={<>Documentos <em>abertos</em> à sociedade</>}
+        texto="O Instituto João de Barro torna públicos seu estatuto, seus documentos de constituição, a composição da diretoria e as parcerias que celebra, para que qualquer pessoa possa consultar como a entidade está organizada e como presta contas."
       />
 
       <section className="sec">
         <div className="wrap">
-          <div className="ficha">
+          <dl className="ficha">
             <div><dt>Razão social</dt><dd>{site.razaoSocial}</dd></div>
             <div><dt>CNPJ</dt><dd>{site.cnpj}</dd></div>
             <div><dt>Natureza jurídica</dt><dd>Associação privada sem fins lucrativos</dd></div>
-            <div><dt>Fundação</dt><dd>10/04/2013</dd></div>
-          </div>
+            <div><dt>Fundação</dt><dd>05/04/2013</dd></div>
+          </dl>
 
-          <h2 className="titulo sub-titulo">Documentos institucionais</h2>
+          <div className="sec-cab" id="documentos">
+            <p className="eyebrow">Documentos institucionais</p>
+            <h2 className="titulo">Documentos oficiais</h2>
+          </div>
           <ul className="docs">
-            {docs.map((d) => {
-              const kb = tamanho(d.arquivo);
+            {documentos.map((d) => (
+              <li key={d.arquivo} className="doc">
+                <a className="doc-link" href={`${DOCS}/${d.arquivo}.pdf`} data-pdf={d.titulo}>
+                  <span className="doc-capa"><img src={`${DOCS}/capas/${d.arquivo}.jpg`} alt="" loading="lazy" /><span className="doc-olho"><Olho /></span></span>
+                  <span className="doc-txt">
+                    <span className="doc-meta">{d.categoria} · {d.data}</span>
+                    <span className="doc-tit">{d.titulo}</span>
+                    <span className="doc-desc">{d.descricao}</span>
+                    <span className="doc-info">PDF · {d.paginas === 1 ? "1 página" : `${d.paginas} páginas`}</span>
+                  </span>
+                </a>
+                <a className="doc-baixar" href={`${DOCS}/${d.arquivo}.pdf`} download aria-label={`Baixar ${d.titulo}`}><Baixar /></a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="sec areia2" id="parcerias">
+        <div className="wrap">
+          <div className="sec-cab">
+            <p className="eyebrow">Transparência</p>
+            <h2 className="titulo">Parcerias e termos de fomento</h2>
+            <p className="lead">Em cumprimento ao art. 11 da Lei nº 13.019/2014 (Marco Regulatório das Organizações da Sociedade Civil), o Instituto divulga as parcerias que celebra com o poder público e com outras organizações, com objeto, valor, vigência e origem do recurso, conforme a publicação oficial.</p>
+          </div>
+          <ul className="parcerias">
+            {parcerias.map((x) => {
+              const st = x.status ? { t: x.status, c: "pend" } : x.fim && x.fim < HOJE ? { t: "Encerrada", c: "fim" } : { t: "Em vigência", c: "vig" };
+              const vig = x.vigencia ?? (x.fim ? `${br(x.inicio)} a ${br(x.fim)}` : x.titulo.includes("Canta") ? "Vigência original até 30/09/2026" : "Justificativa publicada em 01/09/2026");
+              const arq = `${DOCS}/parcerias/${x.arquivo}`;
               return (
-                <li className="doc" key={d.arquivo}>
-                  <span className="doc-ico" aria-hidden="true">PDF</span>
-                  <div className="doc-txt">
-                    <p className="doc-meta">
-                      {d.categoria} · {data(d.data)} · {d.paginas} {d.paginas === 1 ? "página" : "páginas"}
-                      {kb && ` · ${kb}`}
-                    </p>
-                    <h3>{d.titulo}</h3>
-                    <p>{d.descricao}</p>
-                  </div>
-                  <div className="doc-acoes">
-                    <a href={d.arquivo} target="_blank" rel="noopener" className="btn">Visualizar</a>
-                    <a href={d.arquivo} download className="btn contorno">Baixar</a>
-                  </div>
+                <li key={x.titulo}>
+                  <details className="parc">
+                    <summary className="parc-cab">
+                      <span className="parc-id">
+                        <span className="parc-meta"><span className="parc-pdf">PDF</span>{x.area} · {x.orgao}</span>
+                        <span className="parc-tit">{x.titulo}</span>
+                      </span>
+                      <span className="parc-num">
+                        {x.valor ? <span className="parc-valor">{x.valor}</span> : <span className="parc-valor sem">Valor a publicar</span>}
+                        <span className="parc-vig">{vig}</span>
+                      </span>
+                      <span className={`parc-st ${st.c}`}>{st.t}</span>
+                      <Chevron className="parc-chev" />
+                    </summary>
+                    <div className="parc-corpo">
+                      <p className="parc-resumo">{x.resumo}</p>
+                      <div className="parc-extrato">
+                        <p className="parc-inst"><strong>{x.instrumento}</strong>{x.referencia && <span>{x.referencia}</span>}</p>
+                        <p><b>{x.partesRotulo}:</b> {x.partes}</p>
+                        <p><b>Objeto:</b> {x.objeto}</p>
+                        <dl className="parc-dados">{x.dados.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+                        {x.nota && <p className="parc-nota">{x.nota}</p>}
+                      </div>
+                      <div className="parc-doc">
+                        <a className="parc-doc-link" href={arq} data-pdf={`${x.documento} - ${x.titulo}`}>
+                          <span className="doc-capa"><img src={`${DOCS}/parcerias/capas/${x.arquivo.replace(".pdf", ".jpg")}`} alt="" loading="lazy" /><span className="doc-olho"><Olho /></span></span>
+                          <span className="doc-txt"><span className="doc-tit">{x.documento}</span><span className="doc-info">PDF · toque para visualizar</span></span>
+                        </a>
+                        <a className="doc-baixar" href={arq} download aria-label={x.baixar}><Baixar /></a>
+                      </div>
+                    </div>
+                  </details>
                 </li>
               );
             })}
           </ul>
-
-          <h2 className="titulo sub-titulo">Parcerias com o poder público</h2>
-          <p className="lead" style={{ maxWidth: 760 }}>
-            Termos de fomento e convênios, publicados conforme o art. 11 da Lei 13.019/2014 (Marco Regulatório das Organizações da Sociedade Civil).
-          </p>
-          <div style={{ display: "grid", gap: 20, marginTop: 28 }}>
-            {lista.length === 0 && (
-              <div className="vazio">
-                <p style={{ fontWeight: 600, color: "var(--texto)" }}>Nenhuma parceria publicada no momento.</p>
-                <p style={{ marginTop: 6 }}>Os termos de fomento e convênios aparecerão aqui assim que forem firmados.</p>
-              </div>
-            )}
-            {lista.map((p) => {
-              const vigente = p.fim >= hoje;
-              return (
-                <article className="parceria" key={p.convenio + p.projeto}>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "space-between", alignItems: "center" }}>
-                    <h3 style={{ fontFamily: "var(--f-titulo)", fontSize: 22, fontWeight: 700 }}>{p.projeto}</h3>
-                    <span className={`status${vigente ? "" : " fim"}`}>{vigente ? "Vigente" : "Concluída"}</span>
-                  </div>
-                  <dl>
-                    <div><dt>Valor</dt><dd>{brl(p.valor)}</dd></div>
-                    <div><dt>Vigência</dt><dd>{data(p.inicio)} a {data(p.fim)}</dd></div>
-                    {p.programa && <div><dt>Programa</dt><dd>{p.programa}</dd></div>}
-                    {p.fonte && <div><dt>Fonte do recurso</dt><dd>{p.fonte}</dd></div>}
-                    <div><dt>Nº do convênio</dt><dd>{p.convenio}</dd></div>
-                    <div><dt>Nº do processo</dt><dd>{p.processo}</dd></div>
-                    <div><dt>Assinatura</dt><dd>{data(p.assinatura)}</dd></div>
-                    <div><dt>Publicação</dt><dd>{data(p.publicacao)}</dd></div>
-                  </dl>
-                </article>
-              );
-            })}
-          </div>
+          <p className="nota-rodape">As informações reproduzem os extratos publicados nos Diários Oficiais e nos instrumentos assinados. Dúvidas sobre as parcerias podem ser enviadas pelos canais de contato do Instituto.</p>
         </div>
       </section>
     </>

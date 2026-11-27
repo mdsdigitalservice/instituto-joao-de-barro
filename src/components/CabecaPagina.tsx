@@ -1,15 +1,14 @@
-export function CabecaPagina({ eyebrow, titulo, texto, foto }: { eyebrow: string; titulo: React.ReactNode; texto?: string; foto?: string }) {
+export function CabecaPagina({ eyebrow, titulo, texto, foto, children }: {
+  eyebrow: string; titulo: React.ReactNode; texto?: string; foto?: string; children?: React.ReactNode;
+}) {
   return (
     <section className="cabeca">
-      {foto && (
-        <div className="foto" aria-hidden="true">
-          <img src={foto} alt="" />
-        </div>
-      )}
-      <div className="wrap">
-        <p className="eyebrow entra">{eyebrow}</p>
-        <h1 className="titulo entra" style={{ marginTop: 18, ["--d" as string]: ".1s" }}>{titulo}</h1>
-        {texto && <p className="lead entra" style={{ marginTop: 20, ["--d" as string]: ".2s" }}>{texto}</p>}
+      {foto && <div className="cabeca-foto" aria-hidden="true"><img src={foto} alt="" /></div>}
+      <div className="wrap cabeca-in">
+        <p className="eyebrow">{eyebrow}</p>
+        <h1 className="titulo">{titulo}</h1>
+        {texto && <p className="lead">{texto}</p>}
+        {children}
       </div>
     </section>
   );

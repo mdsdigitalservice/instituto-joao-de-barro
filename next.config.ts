@@ -1,13 +1,12 @@
 import type { NextConfig } from "next";
 
-const supabaseHost = process.env.NEXT_PUBLIC_SUPABASE_URL
-  ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
-  : "placeholder.supabase.co";
-
+// Site completo publicado como arquivos estáticos em institutojoaodebarro.org.br/site
+// (o build vai para em-breve/site, servido pela Cloudflare junto com a página principal).
 const nextConfig: NextConfig = {
-  images: {
-    remotePatterns: [{ protocol: "https", hostname: supabaseHost, pathname: "/storage/v1/object/public/**" }],
-  },
+  output: "export",
+  basePath: "/site",
+  trailingSlash: true,
+  images: { unoptimized: true },
 };
 
 export default nextConfig;
