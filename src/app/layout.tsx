@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: site.nome,
     description: site.descricao,
-    images: [{ url: "/img/og.jpg", width: 1200, height: 1200 }],
+    images: [{ url: "/img/og-marrom.jpg", width: 1200, height: 1200 }],
     locale: "pt_BR",
     type: "website",
   },
