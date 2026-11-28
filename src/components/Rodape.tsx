@@ -34,11 +34,19 @@ export function Rodape() {
             </ul>
           </div>
         </div>
-        <div className="rodape-base">
-          <span>© {new Date().getFullYear()} {site.razaoSocial} · CNPJ {site.cnpj}</span>
-          <span>Desenvolvido por <a href="https://mdsdigital.com.br" target="_blank" rel="noopener">MDS Digital</a></span>
-        </div>
       </div>
     </footer>
+  );
+}
+
+// Faixa final, fora da área em que o botão do WhatsApp flutua (ele para logo acima desta linha).
+export function RodapeBase() {
+  return (
+    <div className="rodape-fim">
+      <div className="wrap rodape-base">
+        <span>© {new Date().getFullYear()} {site.razaoSocial} · CNPJ {site.cnpj}</span>
+        <span>Desenvolvido por <a href="https://mdsdigital.com.br" target="_blank" rel="noopener">MDS Digital</a></span>
+      </div>
+    </div>
   );
 }
