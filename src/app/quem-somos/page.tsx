@@ -101,7 +101,7 @@ export default function QuemSomos() {
             <h2 className="titulo">{parceiros.titulo}</h2>
             <p className="lead">{parceiros.texto}</p>
           </div>
-          <ul className="parceiros">{parceiros.nomes.map((n) => <li key={n}>{n}</li>)}</ul>
+          <ul className="parceiros">{parceiros.logos.map(([arq, nome]) => <li key={arq}><img src={img(`parceiros/${arq}.png`)} alt={nome} loading="lazy" /></li>)}</ul>
           <div className="chamada-acoes">
             <div>
               <h3>Conheça nossas ações</h3>

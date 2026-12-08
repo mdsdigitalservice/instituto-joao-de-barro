@@ -415,7 +415,8 @@ export const projetos: Projeto[] = [
     realizacao: [["Realização", "Instituto João de Barro - IJB"]],
     transparencia: [],
     galeriaTexto: "Confira os registros dessa experiência de cultura, alegria e integração.",
-    fotos: [],
+    capa: "projetos/cinema-dia-das-criancas/capa.jpg",
+    fotos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg"],
   },
   {
     slug: "asas-da-conexao",
@@ -591,7 +592,8 @@ export const projetos: Projeto[] = [
     documento: "do-mt-2025-08-19-copa-master.pdf",
     galeriaTexto:
       "Confira os registros dos jogos, equipes participantes e momentos de integração da XI Copa Mato-grossense de Futebol Master.",
-    fotos: [],
+    capa: "projetos/copa-master/capa.jpg",
+    fotos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg"],
   },
 ];
 

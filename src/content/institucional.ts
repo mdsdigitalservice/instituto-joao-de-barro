@@ -126,14 +126,16 @@ export const parceiros = {
   titulo: "Nossos parceiros",
   texto:
     "A colaboração faz parte da nossa atuação. Unimos esforços com instituições públicas, empresas, organizações da sociedade civil, profissionais e comunidades para viabilizar projetos e ampliar oportunidades.",
-  // Nomes citados nos projetos. Trocar por logomarcas quando o Instituto enviar.
-  nomes: [
-    "Governo de Mato Grosso",
-    "SECEL/MT",
-    "Assembleia Legislativa de Mato Grosso",
-    "Prefeitura de Rondonópolis",
-    "Instituto Rede Mulher Empreendedora",
-    "Federação de Karatê",
+  // [arquivo em public/img/parceiros/, nome]. Logomarcas enviadas pelo Instituto.
+  logos: [
+    ["secel-mt", "SECEL - Secretaria de Estado de Cultura, Esporte e Lazer de Mato Grosso"],
+    ["setasc-mt", "SETASC - Secretaria de Estado de Assistência Social e Cidadania de Mato Grosso"],
+    ["seaf-mt", "SEAF - Secretaria de Estado de Agricultura Familiar de Mato Grosso"],
+    ["almt", "Assembleia Legislativa de Mato Grosso"],
+    ["prefeitura-rondonopolis", "Prefeitura de Rondonópolis - Secretaria Municipal Adjunta de Esporte e Lazer"],
+    ["ministerio-empreendedorismo", "Ministério do Empreendedorismo, da Microempresa e da Empresa de Pequeno Porte - Governo Federal"],
+    ["rede-mulher-empreendedora", "Rede Mulher Empreendedora"],
+    ["fkemt", "Federação de Karatê do Estado de Mato Grosso"],
   ],
 };
 
