@@ -23,6 +23,7 @@ export const site = {
 export const nav = [
   { href: "/quem-somos/", label: "Quem Somos" },
   { href: "/projetos/", label: "Projetos" },
+  { href: "/noticias/", label: "Notícias" },
   { href: "/transparencia/", label: "Transparência" },
   { href: "/contato/", label: "Contato" },
 ];

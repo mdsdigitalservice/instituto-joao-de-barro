@@ -9,7 +9,7 @@ export function Rodape() {
       <div className="wrap">
         <div className="rodape-cols">
           <div className="rodape-marca">
-            <img src={img("logo-claro.png")} alt={site.nome} width={194} height={60} />
+            <img src={img("logo-claro.png")} alt={site.nome} width={227} height={60} />
             <p>{site.slogan}</p>
             <div className="redes">
               <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Instagram /></a>

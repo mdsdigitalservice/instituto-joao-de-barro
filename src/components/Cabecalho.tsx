@@ -22,7 +22,7 @@ export function Cabecalho() {
     <header className="topo">
       <div className="wrap topo-in">
         <Link href="/" className="topo-logo" aria-label={`${site.nome}, página inicial`}>
-          <img src={img("logo-claro.png")} alt={site.nome} width={149} height={46} />
+          <img src={img("logo-claro.png")} alt={site.nome} width={234} height={62} />
         </Link>
         <button
           className="btn-menu"
