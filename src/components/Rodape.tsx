@@ -42,7 +42,7 @@ export function RodapeBase() {
   return (
     <div className="rodape-fim">
       <div className="wrap rodape-base">
-        <span>© {new Date().getFullYear()} {site.razaoSocial} · CNPJ {site.cnpj}</span>
+        <span>© {new Date().getFullYear()} {site.razaoSocial} · <span style={{ whiteSpace: "nowrap" }}>CNPJ {site.cnpj}</span></span>
         <Link href="/politica-de-privacidade/">Política de Privacidade</Link>
         <span>Desenvolvido por <a href="https://mdsdigital.com.br" target="_blank" rel="noopener">MDS Digital</a></span>
       </div>

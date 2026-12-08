@@ -77,7 +77,8 @@ html.leitor-aberto, html.menu-aberto { overflow: hidden; }
 /* ===== Cabeçalho ===== */
 .topo { position: sticky; top: 0; z-index: 50; background: rgba(29, 28, 23, 0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); color: var(--areia); padding-top: env(safe-area-inset-top, 0px); }
 .topo-in { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
-.topo-logo img { height: 44px; width: auto; }
+.topo-logo img { height: 62px; width: auto; }
+@media (max-width: 520px) { .topo-logo img { height: 56px; } }
 .menu { display: flex; align-items: center; gap: 34px; }
 .menu ul { display: flex; gap: 28px; }
 .menu ul a { text-decoration: none; font-size: 14.5px; font-weight: 500; opacity: 0.82; padding: 6px 0; border-bottom: 2px solid transparent; transition: opacity 0.2s, border-color 0.2s; }
@@ -459,6 +460,21 @@ html.leitor-aberto, html.menu-aberto { overflow: hidden; }
 .rodape-fim a { text-decoration: underline; }
 @media (max-width: 860px) { .rodape-cols { grid-template-columns: 1fr 1fr; } .rodape-marca { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .rodape-cols { grid-template-columns: 1fr; } .rodape-base { flex-direction: column; } }
+/* Rodapé enxuto no celular: logo e redes na mesma linha, menu em linha, sem títulos. */
+@media (max-width: 640px) {
+  .rodape { padding-top: 28px; font-size: 14px; }
+  .rodape-cols { grid-template-columns: 1fr; gap: 14px; padding-bottom: 18px; }
+  .rodape-marca { grid-column: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .rodape-marca img { height: 48px; }
+  .rodape-marca p, .rodape-tit { display: none; }
+  .redes { margin-top: 0; }
+  .redes a { width: 40px; height: 40px; }
+  .rodape ul { display: flex; flex-wrap: wrap; gap: 0 18px; }
+  .rodape ul a { display: inline-block; padding: 6px 0; }
+  .rodape-cols > div:nth-child(2) ul { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  .rodape-cols > div:last-child ul { display: block; font-size: 12.5px; line-height: 1.5; color: #a79e8c; }
+  .rodape-base { flex-direction: column; gap: 4px; padding-top: 14px; padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 12px; }
+}
 
 /* ===== Aviso de cookies ===== */
 .cookies { position: fixed; z-index: 60; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); max-width: 420px; display: flex; align-items: center; gap: 12px; padding: 10px 10px 10px 14px; background: var(--oliva); color: var(--areia); border: 1px solid var(--linha-clara); border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3); font-size: 12.5px; line-height: 1.45; }
