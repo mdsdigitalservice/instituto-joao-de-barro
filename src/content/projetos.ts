@@ -202,7 +202,7 @@ export const projetos: Projeto[] = [
     galeriaTexto:
       "Acompanhe os registros das aulas regulares, dos núcleos de atendimento, das competições estaduais e das experiências dos participantes do Karatê em Movimento.",
     capa: "karate.jpg",
-    fotos: [],
+    fotos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg"],
   },
   {
     slug: "festival-canta-rondonopolis",
@@ -293,7 +293,8 @@ export const projetos: Projeto[] = [
     documento: "do-mt-2026-08-14-pag-40.pdf",
     galeriaTexto:
       "Confira os registros das apresentações, etapas classificatórias, finalistas, premiação e momentos que marcaram o Festival Canta Rondonópolis.",
-    fotos: [],
+    capa: "projetos/festival-canta-rondonopolis/capa.jpg",
+    fotos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg"],
   },
   {
     slug: "copa-craques-do-amanha",
@@ -366,8 +367,8 @@ export const projetos: Projeto[] = [
     documento: "diorondon-2026-09-01-craques-do-amanha.pdf",
     galeriaTexto:
       "Confira os registros das partidas, equipes participantes, premiações e momentos de integração da 1ª Copa Craques do Amanhã.",
-    capa: "futebol.jpg",
-    fotos: [],
+    capa: "projetos/copa-craques-do-amanha/capa.jpg",
+    fotos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg"],
   },
   {
     slug: "cinema-dia-das-criancas",
@@ -480,7 +481,8 @@ export const projetos: Projeto[] = [
     transparencia: [["Vínculo", "Iniciativa vinculada ao Termo de Fomento Federal nº 985277/2025, firmado entre o IRME e o MEMP"]],
     documento: "termo-parceria-irme-impacto-feminino.pdf",
     galeriaTexto: "Conheça as mulheres, experiências e conexões que fizeram parte dessa iniciativa.",
-    fotos: [],
+    capa: "projetos/asas-da-conexao/capa.jpg",
+    fotos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg"],
   },
   {
     slug: "torneio-xas-criancas",
@@ -533,7 +535,8 @@ export const projetos: Projeto[] = [
     documento: "do-mt-2026-06-03-xas-criancas.pdf",
     galeriaTexto:
       "Confira as equipes participantes, registros das partidas, entrega de materiais esportivos e momentos de integração do Torneio Xás Crianças.",
-    fotos: [],
+    capa: "projetos/torneio-xas-criancas/capa.jpg",
+    fotos: ["01.jpg", "02.jpg", "03.jpg", "04.jpg", "05.jpg", "06.jpg", "07.jpg", "08.jpg", "09.jpg", "10.jpg", "11.jpg", "12.jpg"],
   },
   {
     slug: "copa-master",
