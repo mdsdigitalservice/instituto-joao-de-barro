@@ -6,6 +6,15 @@ import { ChamadaParceria } from "@/components/ChamadaParceria";
 import { Seta } from "@/components/Icones";
 import { img } from "@/lib/base";
 
+// Slides do topo: [arquivo, enquadramento]. O tempo no CSS (.hero-slide) conta com 5 fotos.
+const slides = [
+  ["fundo.jpg", "70% center"],
+  ["hero/ninho-poste.jpg", "63% 45%"],
+  ["hero/no-barro.jpg", "68% 25%"],
+  ["hero/no-ninho.jpg", "72% 65%"],
+  ["hero/no-gramado.jpg", "58% 55%"],
+];
+
 export default function Inicio() {
   const destaque = projetos.find((p) => p.slug === "karate-em-movimento")!;
   const outros = projetos.filter((p) => p.slug !== destaque.slug);
@@ -13,7 +22,13 @@ export default function Inicio() {
   return (
     <>
       <section className="hero">
-        <div className="hero-foto" aria-hidden="true"><img src={img("fundo.jpg")} alt="" /></div>
+        <div className="hero-foto" aria-hidden="true">
+          {slides.map(([arquivo, foco], i) => (
+            <div key={arquivo} className="hero-slide" style={{ animationDelay: `${i * 6 - 1.2}s` }}>
+              <img src={img(arquivo)} alt="" style={{ objectPosition: foco }} />
+            </div>
+          ))}
+        </div>
         <div className="wrap hero-in">
           <p className="eyebrow">Instituto João de Barro · Mato Grosso</p>
           <h1 className="hero-tit">Toda ação <em>constrói!</em></h1>
