@@ -31,8 +31,7 @@ export function AvisoCookies() {
   return (
     <section className="cookies" aria-label="Aviso de cookies">
       <p>
-        Usamos apenas recursos essenciais para o site funcionar, sem cookies de publicidade ou de rastreamento. Saiba mais na{" "}
-        <Link href="/politica-de-privacidade/">Política de Privacidade</Link>.
+        Usamos só recursos essenciais, sem rastreamento. <Link href="/politica-de-privacidade/">Política de Privacidade</Link>
       </p>
       <button type="button" className="btn" onClick={aceitar}>Aceitar</button>
     </section>
