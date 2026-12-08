@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { nav, site, whatsappLink } from "@/content/site";
+import { nav, site } from "@/content/site";
 import { img } from "@/lib/base";
-import { Facebook, Instagram, WhatsApp } from "./Icones";
+import { Facebook, Instagram } from "./Icones";
 
 export function Rodape() {
   return (
@@ -12,7 +12,6 @@ export function Rodape() {
             <img src={img("logo-claro.png")} alt={site.nome} width={194} height={60} />
             <p>{site.slogan}</p>
             <div className="redes">
-              <a href={whatsappLink()} target="_blank" rel="noopener" aria-label="WhatsApp"><WhatsApp /></a>
               <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Instagram /></a>
               <a href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Facebook /></a>
             </div>
@@ -29,7 +28,6 @@ export function Rodape() {
             <ul>
               <li>{site.endereco}</li>
               <li>{site.enderecoCidade}</li>
-              <li><a href={`tel:+55${site.whatsapp}`}>{site.telefone}</a></li>
               {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
             </ul>
           </div>
@@ -39,12 +37,13 @@ export function Rodape() {
   );
 }
 
-// Faixa final, fora da área em que o botão do WhatsApp flutua (ele para logo acima desta linha).
+// Faixa final do rodapé.
 export function RodapeBase() {
   return (
     <div className="rodape-fim">
       <div className="wrap rodape-base">
         <span>© {new Date().getFullYear()} {site.razaoSocial} · CNPJ {site.cnpj}</span>
+        <Link href="/politica-de-privacidade/">Política de Privacidade</Link>
         <span>Desenvolvido por <a href="https://mdsdigital.com.br" target="_blank" rel="noopener">MDS Digital</a></span>
       </div>
     </div>

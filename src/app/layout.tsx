@@ -8,7 +8,7 @@ import "@fontsource/poppins/800.css";
 import "./globals.css";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape, RodapeBase } from "@/components/Rodape";
-import { BotaoWhatsapp } from "@/components/BotaoWhatsapp";
+import { AvisoCookies } from "@/components/AvisoCookies";
 import { LeitorPdf } from "@/components/LeitorPdf";
 import { site } from "@/content/site";
 
@@ -34,13 +34,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="pular" href="#conteudo">Pular para o conteúdo</a>
         <Cabecalho />
-        <div className="trilho-zap">
-          <main id="conteudo">{children}</main>
-          <Rodape />
-          <BotaoWhatsapp />
-        </div>
+        <main id="conteudo">{children}</main>
+        <Rodape />
         <RodapeBase />
         <LeitorPdf />
+        <AvisoCookies />
       </body>
     </html>
   );
