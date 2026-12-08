@@ -1,0 +1,3 @@
+# Endereços antigos (/site) vão para a raiz.
+/site / 301
+/site/* /:splat 301

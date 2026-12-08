@@ -1,10 +1,9 @@
 import type { NextConfig } from "next";
 
-// Site completo publicado como arquivos estáticos em institutojoaodebarro.org.br/site
-// (o build vai para em-breve/site, servido pela Cloudflare junto com a página principal).
+// Site publicado como arquivos estáticos em institutojoaodebarro.org.br
+// (o build vai para a pasta em-breve, servida pela Cloudflare).
 const nextConfig: NextConfig = {
   output: "export",
-  basePath: "/site",
   trailingSlash: true,
   images: { unoptimized: true },
 };

@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "publicar": "next build && rm -rf em-breve/site && cp -r out em-breve/site"
+    "publicar": "next build && rm -rf em-breve && cp -r out em-breve"
   },
   "dependencies": {
     "@fontsource/inter": "5.2.6",

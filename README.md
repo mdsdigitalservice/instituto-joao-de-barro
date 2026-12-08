@@ -50,14 +50,12 @@ No painel dá para criar, editar e excluir notícias, enviar capa e galeria de f
 - Domínio (ex.: institutojoaodebarro.org.br)
 - Revisar as duas notícias de rascunho em `src/lib/noticias.ts` (somem quando o Supabase é conectado)
 
-## Página "em breve" (Cloudflare Pages)
+## Publicar no ar (Cloudflare)
 
-A pasta `em-breve/` é uma página estática, sem build, para deixar o domínio no ar enquanto o site é finalizado.
+O site em institutojoaodebarro.org.br é o conteúdo da pasta `em-breve/` (nome antigo, mantido). Para atualizar, no Git Bash:
 
-Cloudflare Pages → Create → Connect to Git → este repositório:
-- Production branch: `main`
-- Framework preset: None
-- Build command: (vazio)
-- Build output directory: `em-breve`
+```bash
+npm run publicar   # gera o build e substitui a pasta em-breve/
+```
 
-Para editar: `em-breve/index.html` (os botões de contato estão marcados com `EDITAR`).
+Depois, commit e push na branch `main`: a Cloudflare publica sozinha. Não edite `em-breve/` à mão, porque ela é recriada a cada publicação. Arquivos fixos (documentos, favicon, redirecionamentos) ficam em `public/`.

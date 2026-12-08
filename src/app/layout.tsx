@@ -16,8 +16,6 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://institutojoaodebarro.org.br"),
   title: { default: `${site.nome} | ${site.slogan}`, template: `%s | ${site.nome}` },
   description: site.descricao,
-  // Versão em construção (/site): fora do Google até o lançamento.
-  robots: { index: false, follow: false },
   icons: { icon: "/favicon.ico", apple: "/apple-touch-icon.png" },
   openGraph: {
     title: site.nome,
