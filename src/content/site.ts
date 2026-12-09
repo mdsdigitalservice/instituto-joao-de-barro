@@ -14,7 +14,7 @@ export const site = {
   mapa: "https://www.google.com/maps/search/?api=1&query=Centro+Empresarial+Am%C3%A9rica+Av.+Haiti+610+Cuiab%C3%A1+MT",
   telefone: "+55 (65) 99215-1877",
   whatsapp: "65992151877", // só números com DDD
-  email: "", // PENDENTE: e-mail oficial
+  email: "InstitutoJoaoDeBarro.adm@gmail.com",
   instagram: "https://www.instagram.com/institutojoaodebarromt/",
   instagramUser: "@institutojoaodebarromt",
   facebook: "https://www.facebook.com/institutojoaodebarromt/",
