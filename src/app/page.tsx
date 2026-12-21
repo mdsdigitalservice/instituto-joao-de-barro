@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { eixos, eixosIntro, numeros, proposito, quemSomos } from "@/content/institucional";
 import { projetos } from "@/content/projetos";
+import { dataPorExtenso, noticias } from "@/content/noticias";
 import { CartaoProjeto } from "@/components/CartaoProjeto";
 import { ChamadaParceria } from "@/components/ChamadaParceria";
 import { Seta } from "@/components/Icones";
@@ -113,6 +114,31 @@ export default function Inicio() {
             <Link href="/projetos/" className="link-seta">Ver todos os projetos <Seta /></Link>
           </div>
           <div className="grade-projetos">{outros.slice(0, 6).map((p) => <CartaoProjeto key={p.slug} p={p} />)}</div>
+        </div>
+      </section>
+
+      <section className="sec areia2">
+        <div className="wrap">
+          <div className="sec-cab linha">
+            <div>
+              <p className="eyebrow">Notícias</p>
+              <h2 className="titulo">O que estamos construindo</h2>
+            </div>
+            <Link href="/noticias/" className="link-seta">Ver todas as notícias <Seta /></Link>
+          </div>
+          <div className="home-noticias">
+            {noticias.slice(0, 2).map((n) => (
+              <article key={n.slug} className="home-noticia">
+                <img src={img(n.capa.arquivo)} alt="" loading="lazy" />
+                <div>
+                  <p className="eyebrow"><time dateTime={n.data}>{dataPorExtenso(n.data)}</time></p>
+                  <h3><Link href={`/noticias/${n.slug}/`}>{n.titulo}</Link></h3>
+                  <p className="hn-resumo">{n.resumo}</p>
+                  <span className="hn-mais" aria-hidden="true">Ler notícia <Seta /></span>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
