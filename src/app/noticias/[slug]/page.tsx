@@ -39,7 +39,7 @@ export default async function PaginaNoticia({ params }: Props) {
               <img src={img(n.capa.arquivo)} alt={n.capa.legenda} />
               <figcaption>{n.capa.legenda}</figcaption>
             </figure>
-            <div className="prosa">{n.paragrafos.map((p) => <p key={p}>{p}</p>)}</div>
+            <div className="prosa">{n.paragrafos.map((p) => p.startsWith("## ") ? <h2 key={p} className="noticia-sub">{p.slice(3)}</h2> : <p key={p}>{p}</p>)}</div>
             {n.fotos.length > 0 && <Galeria fotos={n.fotos.map(img)} titulo={n.titulo} />}
           </div>
         </section>

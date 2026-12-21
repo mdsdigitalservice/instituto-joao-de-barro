@@ -537,3 +537,6 @@ html.menu-aberto .cookies, html.leitor-aberto .cookies { display: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+.noticia-sub { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(20px, 2vw, 24px); line-height: 1.25; margin: 1.6em 0 0.6em; text-wrap: balance; }
+.prosa .noticia-sub + p { margin-top: 0; }
