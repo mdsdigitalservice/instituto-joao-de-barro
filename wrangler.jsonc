@@ -1,11 +1,31 @@
 {
   // Cloudflare Workers: publica o site estático (build do Next.js copiado para a pasta em-breve).
   "name": "instituto-joao-de-barro",
+  "main": "./worker/index.ts",
   "compatibility_date": "2026-10-01",
   "assets": {
     "directory": "./em-breve",
-    "not_found_handling": "404-page"
+    "not_found_handling": "404-page",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api", "/api/*", "/admin/*", "/midia", "/midia/*", "/noticias", "/noticias/*"]
   },
+  "vars": {
+    "ADMIN_EMAIL": "institutojoaodebarro.adm@gmail.com",
+    "EMAIL_REMETENTE": "painel@institutojoaodebarro.org.br",
+    "ORIGEM_PUBLICA": "https://institutojoaodebarro.org.br"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ijb-noticias",
+      // Substitua pelo UUID do D1 da conta do Instituto antes de publicar.
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "ijb-midia" }],
+  "send_email": [
+    { "name": "EMAIL", "destination_address": "institutojoaodebarro.adm@gmail.com" }
+  ],
   // Domínios personalizados: a Cloudflare cria os registros de DNS e o certificado na publicação.
   "routes": [
     { "pattern": "institutojoaodebarro.org.br", "custom_domain": true },

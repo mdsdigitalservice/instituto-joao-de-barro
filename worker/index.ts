@@ -1,0 +1,84 @@
+import { entrar, enviarLink, exigirSessao, sair } from "./auth";
+import type { Ambiente } from "./env";
+import { ErroHttp, json, metodoNaoPermitido } from "./http";
+import { enviarMidia, servirMidia } from "./midia";
+import { administrarNoticias, buscar, listar } from "./noticias";
+
+export function renderNoticiasPublicas(request: Request, env: Ambiente): Promise<Response> {
+  return env.ASSETS.fetch(request);
+}
+
+async function api(request: Request, url: URL, env: Ambiente, ctx: ExecutionContext): Promise<Response> {
+  const caminho = url.pathname.replace(/\/$/, "");
+  const { method } = request;
+  const origemValida = request.headers.get("Origin") === url.origin;
+
+  if (caminho === "/api/auth/enviar") {
+    if (method !== "POST") return metodoNaoPermitido("POST");
+    if (origemValida) {
+      ctx.waitUntil(enviarLink(env).catch(() => {
+        console.error("Falha ao emitir o link de acesso.");
+      }));
+    }
+    return json({ ok: true });
+  }
+
+  if (caminho === "/api/auth/entrar" || caminho === "/api/auth/sair") {
+    if (method !== "POST") return metodoNaoPermitido("POST");
+    if (!origemValida) throw new ErroHttp(403, "Origem da solicitação inválida.");
+    if (caminho === "/api/auth/entrar") return entrar(request, env);
+    await exigirSessao(request, env);
+    return sair(env);
+  }
+
+  const publica = /^\/api\/noticias(?:\/([a-z0-9-]+))?$/.exec(caminho);
+  if (publica) {
+    if (method !== "GET") return metodoNaoPermitido("GET");
+    return publica[1] ? buscar(env.DB, publica[1], true) : listar(env.DB, true);
+  }
+
+  const adminNoticias = /^\/api\/admin\/noticias(?:\/([a-z0-9-]+))?$/.exec(caminho);
+  if (adminNoticias || caminho === "/api/admin/eu" || caminho === "/api/admin/upload") {
+    if (method !== "GET" && !origemValida) {
+      throw new ErroHttp(403, "Origem da solicitação inválida.");
+    }
+    const email = await exigirSessao(request, env);
+    if (adminNoticias) return administrarNoticias(request, env.DB, adminNoticias[1]);
+    if (caminho === "/api/admin/eu") {
+      return method === "GET" ? json({ email }) : metodoNaoPermitido("GET");
+    }
+    return method === "POST" ? enviarMidia(request, env.MIDIA) : metodoNaoPermitido("POST");
+  }
+
+  throw new ErroHttp(404, "Rota não encontrada.");
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const { pathname } = url;
+    try {
+      if (pathname === "/api" || pathname.startsWith("/api/")) {
+        return await api(request, url, env, ctx);
+      }
+      if (pathname === "/midia" || pathname.startsWith("/midia/")) {
+        return await servirMidia(request, env.MIDIA, pathname.slice("/midia/".length));
+      }
+      if (pathname === "/noticias" || pathname.startsWith("/noticias/")) {
+        return await renderNoticiasPublicas(request, env);
+      }
+      if (pathname === "/admin/entrar" || pathname === "/admin/entrar/") {
+        const asset = await env.ASSETS.fetch(request);
+        const resposta = new Response(asset.body, asset);
+        resposta.headers.set("Referrer-Policy", "no-referrer");
+        resposta.headers.set("Cache-Control", "no-store");
+        return resposta;
+      }
+      return await env.ASSETS.fetch(request);
+    } catch (erro) {
+      if (erro instanceof ErroHttp) return json({ erro: erro.message }, erro.status);
+      console.error("Falha ao processar a solicitação.", erro);
+      return json({ erro: "Não foi possível concluir a solicitação." }, 500);
+    }
+  },
+} satisfies ExportedHandler<Ambiente>;
