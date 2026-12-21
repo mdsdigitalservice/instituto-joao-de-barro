@@ -637,3 +637,41 @@ html:has(.admin) .topo, html:has(.admin) .rodape, html:has(.admin) .rodape-fim, 
 .admin-barra { position: sticky; bottom: 0; background: var(--fundo, #f3e9dc); padding: 12px 0; border-top: 1px solid var(--linha); }
 .admin select { padding: 12px 14px; border: 1px solid var(--linha); border-radius: 10px; background: #fff; font: inherit; }
 @media (max-width: 640px) { .admin-cab { justify-content: center; } .admin-thumb { width: 64px; height: 48px; } }
+
+html:has(.admin-app) body, .admin:has(.admin-app) { background: #f3ebdf; }
+.admin-app { display: grid; grid-template-columns: 250px minmax(0, 1fr); min-height: 100vh; }
+.admin-lado { background: #fff; border-right: 1px solid var(--linha); padding: 22px 16px; display: flex; flex-direction: column; gap: 22px; position: sticky; top: 0; height: 100vh; }
+.admin-lado-topo { display: flex; align-items: center; justify-content: space-between; padding: 0 6px; }
+.admin-hamb { display: none; background: none; border: 1px solid var(--linha); border-radius: 8px; font-size: 20px; padding: 4px 10px; cursor: pointer; }
+.admin-nav { display: grid; gap: 4px; }
+.admin-nav button { text-align: left; padding: 12px 14px; border-radius: 10px; border: 0; background: none; font: 600 15px var(--f-titulo); cursor: pointer; color: #3b342b; }
+.admin-nav button:hover { background: #f6f0e7; }
+.admin-nav button[aria-current="page"] { background: var(--marrom); color: #fff; }
+.admin-lado-fim { margin-top: auto; display: grid; gap: 4px; }
+.admin-lado-fim a, .admin-lado-fim button { text-align: left; padding: 10px 14px; border-radius: 10px; border: 0; background: none; font: 600 14px var(--f-titulo); cursor: pointer; color: #6b6258; text-decoration: none; }
+.admin-lado-fim a:hover, .admin-lado-fim button:hover { background: #f6f0e7; }
+.admin-main { padding: 32px clamp(18px, 4vw, 48px) 60px; max-width: 1040px; width: 100%; display: grid; gap: 18px; align-content: start; }
+.admin-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.admin-card { text-align: left; background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 20px; display: grid; gap: 4px; cursor: pointer; font: inherit; }
+.admin-card:hover { border-color: var(--marrom); }
+.admin-card b { font: 800 34px var(--f-titulo); color: var(--marrom); }
+.admin-card span { color: #6b6258; font-size: 14px; }
+.admin-duas { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.admin-painel { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 20px; display: grid; gap: 12px; align-content: start; }
+.admin-painel h3 { margin: 0; font-size: 18px; }
+.admin-mini-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.admin-mini-lista li { display: flex; gap: 12px; align-items: center; }
+.admin-mini-lista img { width: 56px; height: 42px; object-fit: cover; border-radius: 6px; }
+.admin-mini-lista div { display: grid; gap: 2px; min-width: 0; }
+.admin-mini-lista strong { font-size: 14px; }
+.admin-mini-lista span { font-size: 13px; color: #6b6258; }
+@media (max-width: 860px) {
+  .admin-app { grid-template-columns: 1fr; }
+  .admin-lado { position: static; height: auto; flex-direction: column; gap: 10px; border-right: 0; border-bottom: 1px solid var(--linha); }
+  .admin-hamb { display: block; }
+  .admin-nav, .admin-lado-fim { display: none; }
+  .admin-lado.aberto .admin-nav, .admin-lado.aberto .admin-lado-fim { display: grid; }
+  .admin-lado-fim { margin-top: 0; }
+}
+.admin:has(.admin-app) { padding: 0; }
+.admin-passos { list-style: decimal; }

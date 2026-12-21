@@ -3,15 +3,18 @@
 import { useCallback, useEffect, useState } from "react";
 import { img } from "@/lib/base";
 import { api } from "./api";
+import { Inicio } from "./Inicio";
 import { Noticias } from "./Noticias";
 import { ProjetosPainel } from "./Projetos";
 
-type Aba = "noticias" | "projetos";
+type Aba = "inicio" | "noticias" | "projetos";
 
 export default function Painel() {
   const [sessao, setSessao] = useState<"carregando" | "fora" | "dentro">("carregando");
-  const [aba, setAba] = useState<Aba>("noticias");
+  const [aba, setAba] = useState<Aba>("inicio");
   const [aviso, setAviso] = useState("");
+  const [novo, setNovo] = useState(0);
+  const [menu, setMenu] = useState(false);
   const [msg, setMsg] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const [linkEnviado, setLinkEnviado] = useState(false);
@@ -19,8 +22,8 @@ export default function Painel() {
   const carregar = useCallback(async () => {
     try { await api("/api/admin/eu"); setSessao("dentro"); } catch { setSessao("fora"); }
   }, []);
-  useEffect(() => { carregar(); if (location.hash === "#projetos") setAba("projetos"); }, [carregar]);
-  const trocar = (a: Aba) => { setAba(a); setAviso(""); history.replaceState(null, "", a === "projetos" ? "#projetos" : "#"); };
+  useEffect(() => { carregar(); const h = location.hash.slice(1); if (h === "projetos" || h === "noticias") setAba(h); }, [carregar]);
+  const trocar = (a: Aba) => { setAba(a); setAviso(""); setMenu(false); history.replaceState(null, "", a === "inicio" ? "#" : `#${a}`); };
 
   async function pedirLink() {
     setOcupado(true);
@@ -60,21 +63,28 @@ export default function Painel() {
     );
   }
 
+  const itens: [Aba, string][] = [["inicio", "Visão geral"], ["noticias", "Notícias"], ["projetos", "Projetos"]];
   return (
-    <div className="admin-wrap">
-      <header className="admin-cab">
-        <a href="/" aria-label="Voltar ao site"><img className="admin-logo" src={img("logo-escuro.png")} alt="Instituto João de Barro" width={170} height={45} /></a>
-        <nav className="admin-abas" aria-label="Seções do painel">
-          <button aria-pressed={aba === "noticias"} onClick={() => trocar("noticias")}>Notícias</button>
-          <button aria-pressed={aba === "projetos"} onClick={() => trocar("projetos")}>Projetos</button>
-        </nav>
-        <div className="admin-linha">
-          <a className="admin-link" href="/" target="_blank" rel="noopener">Ver o site</a>
-          <button className="admin-link" onClick={sair}>Sair</button>
+    <div className="admin-app">
+      <aside className={menu ? "admin-lado aberto" : "admin-lado"}>
+        <div className="admin-lado-topo">
+          <a href="/" aria-label="Voltar ao site"><img className="admin-logo" src={img("logo-escuro.png")} alt="Instituto João de Barro" width={170} height={45} /></a>
+          <button className="admin-hamb" onClick={() => setMenu(!menu)} aria-expanded={menu} aria-label="Menu">☰</button>
         </div>
-      </header>
-      {aviso && <p className="admin-aviso" role="status">{aviso} <button className="admin-link" onClick={() => setAviso("")}>Fechar</button></p>}
-      {aba === "noticias" ? <Noticias avisar={setAviso} /> : <ProjetosPainel avisar={setAviso} />}
+        <nav className="admin-nav" aria-label="Seções do painel">
+          {itens.map(([a, r]) => <button key={a} aria-current={aba === a ? "page" : undefined} onClick={() => trocar(a)}>{r}</button>)}
+        </nav>
+        <div className="admin-lado-fim">
+          <a href="/" target="_blank" rel="noopener">Ver o site ↗</a>
+          <button onClick={sair}>Sair</button>
+        </div>
+      </aside>
+      <main className="admin-main">
+        {aviso && <p className="admin-aviso" role="status">{aviso} <button className="admin-link" onClick={() => setAviso("")}>Fechar</button></p>}
+        {aba === "inicio" && <Inicio ir={trocar} novaNoticia={() => { trocar("noticias"); setNovo((n) => n + 1); }} />}
+        {aba === "noticias" && <Noticias avisar={setAviso} novo={novo} />}
+        {aba === "projetos" && <ProjetosPainel avisar={setAviso} />}
+      </main>
     </div>
   );
 }

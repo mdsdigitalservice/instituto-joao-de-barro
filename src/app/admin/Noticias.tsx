@@ -14,7 +14,7 @@ const vazia = (): Noticia => ({
   capa: { arquivo: "", legenda: "" }, fotos: [], publicada: true,
 });
 
-export function Noticias({ avisar }: { avisar: (m: string) => void }) {
+export function Noticias({ avisar, novo = 0 }: { avisar: (m: string) => void; novo?: number }) {
   const [lista, setLista] = useState<Noticia[] | null>(null);
   const [edit, setEdit] = useState<Noticia | null>(null);
   const [texto, setTexto] = useState("");
@@ -32,6 +32,8 @@ export function Noticias({ avisar }: { avisar: (m: string) => void }) {
   const visiveis = useMemo(() => (lista ?? []).filter((n) =>
     (filtro === "todas" || (filtro === "publicadas") === n.publicada) &&
     n.titulo.toLowerCase().includes(busca.trim().toLowerCase())), [lista, busca, filtro]);
+
+  useEffect(() => { if (novo) abrir(vazia()); }, [novo]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function abrir(n: Noticia) { setEdit(n); setTexto(n.paragrafos.join("\n\n")); setMsg(""); setSujo(false); }
   function fechar() { if (!sujo || confirm("Descartar as alterações que ainda não foram salvas?")) setEdit(null); }
