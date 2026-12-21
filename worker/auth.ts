@@ -3,7 +3,7 @@ import type { Ambiente } from "./env";
 
 const COOKIE = "ijb_sessao";
 const DURACAO_SESSAO = 7 * 24 * 60 * 60;
-const DURACAO_LINK = 15 * 60;
+const DURACAO_LINK = 24 * 60 * 60;
 const JANELA_DIARIA = 24 * 60 * 60;
 const encoder = new TextEncoder();
 const decoder = new TextDecoder();
@@ -110,7 +110,7 @@ export async function enviarLink(env: Ambiente): Promise<void> {
     from: env.EMAIL_REMETENTE,
     to: emailAdmin(env),
     subject: "Acesso ao painel do Instituto João de Barro",
-    text: `Abra o link para entrar no painel. Ele expira em 15 minutos.\n\n${link.href}`,
+    text: `Abra o link para entrar no painel. Ele vale por 24 horas e só pode ser usado uma vez.\n\n${link.href}`,
   });
 }
 

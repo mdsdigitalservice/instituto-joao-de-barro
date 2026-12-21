@@ -118,7 +118,7 @@ export default function Painel() {
             <ol className="admin-passos">
               <li>Abra o e-mail cadastrado e procure a mensagem do Instituto João de Barro.</li>
               <li>Não achou? Olhe também o spam ou a lixeira.</li>
-              <li>Clique no link e depois em “Entrar”. Ele vale por 15 minutos e só funciona uma vez.</li>
+              <li>Clique no link e depois em “Entrar”. Ele vale por 24 horas e só funciona uma vez.</li>
             </ol>
             <button className="btn btn-claro" onClick={() => { setLinkEnviado(false); setMsg(""); }}>Solicitar um novo link</button>
           </>
@@ -126,7 +126,7 @@ export default function Painel() {
           <>
             <p>Aqui a equipe do Instituto publica e edita as notícias do site. O acesso é por link enviado ao e-mail cadastrado, sem senha.</p>
             <button className="btn admin-largo" onClick={pedirLink} disabled={ocupado}>{ocupado ? "Enviando..." : "Solicitar acesso"}</button>
-            <small className="admin-dica">Você receberá um link de uso único, válido por 15 minutos.</small>
+            <small className="admin-dica">Você receberá um link de uso único, válido por 24 horas.</small>
           </>
         )}
         {msg && <p className="admin-erro">{msg}</p>}
