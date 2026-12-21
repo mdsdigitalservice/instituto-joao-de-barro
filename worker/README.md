@@ -18,6 +18,6 @@ O link abre `/admin/entrar/`. A página deve enviar o token em JSON para `POST /
 ## Antes de publicar
 
 - Na conta Cloudflare do Instituto, crie o D1 `ijb-noticias` e o bucket R2 `ijb-midia`. Substitua o UUID do D1 em `wrangler.jsonc` e aplique as migrações com `npx wrangler d1 migrations apply DB --remote`.
-- Habilite o envio para o domínio do remetente configurado em `EMAIL_REMETENTE` e verifique `institutojoaodebarro.adm@gmail.com` como destino no Email Routing.
+- Habilite o envio para o domínio do remetente configurado em `EMAIL_REMETENTE` e verifique `contato@mdsdigital.com.br` como destino no Email Routing.
 - Cadastre um segredo de produção com `npx wrangler secret put SESSION_SECRET`. Mantenha `ORIGEM_LOCAL` apenas no ambiente local.
 - Inclua as páginas do painel na exportação estática e valide a entrega real do link na conta do Instituto.
