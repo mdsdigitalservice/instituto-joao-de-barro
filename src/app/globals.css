@@ -591,3 +591,12 @@ html:has(.admin) .topo, html:has(.admin) .rodape, html:has(.admin) .rodape-fim, 
 .admin-perigo { color: #a33a2b; }
 .admin-erro { color: #a33a2b; font-weight: 600; }
 .btn-claro { background: transparent; color: var(--noite); border: 1px solid var(--linha); }
+
+.admin-login { justify-items: center; text-align: center; padding: 36px 32px; gap: 16px; }
+.admin-login h1 { margin: 0; }
+.admin-logo { display: block; height: auto; max-width: 100%; width: 220px; }
+.admin-topo .admin-logo { width: 150px; }
+.admin-largo { width: 100%; justify-content: center; }
+.admin-dica { color: var(--texto-suave, #6b6258); font-size: 13px; }
+.admin-ok { background: #edf5ea; border: 1px solid #c9dfc2; border-radius: 10px; padding: 12px 14px; margin: 0; }
+.admin-passos { text-align: left; margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15px; }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { img } from "@/lib/base";
 
 // Página aberta pelo link mágico. O token só é consumido ao clicar (scanners de e-mail abrem links, mas não clicam).
 export default function Entrar() {
@@ -19,14 +20,16 @@ export default function Entrar() {
   }
 
   return (
-    <section className="admin-caixa">
+    <section className="admin-caixa admin-login">
+      <img className="admin-logo" src={img("logo-escuro.png")} alt="Instituto João de Barro" width={260} height={69} />
+      <span className="eyebrow">Área restrita</span>
       <h1>Painel de notícias</h1>
       {!token ? (
         <p>Link inválido. <a href="/admin/">Pedir um novo link</a></p>
       ) : (
         <>
           <p>Clique para entrar no painel.</p>
-          <button className="btn" onClick={entrar} disabled={estado === "enviando"}>{estado === "enviando" ? "Entrando..." : "Entrar"}</button>
+          <button className="btn admin-largo" onClick={entrar} disabled={estado === "enviando"}>{estado === "enviando" ? "Entrando..." : "Entrar"}</button>
           {estado === "erro" && <p className="admin-erro">Link vencido ou já usado. <a href="/admin/">Pedir um novo link</a></p>}
         </>
       )}
