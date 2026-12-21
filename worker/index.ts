@@ -4,10 +4,6 @@ import { ErroHttp, json, metodoNaoPermitido } from "./http";
 import { enviarMidia, servirMidia } from "./midia";
 import { administrarNoticias, buscar, listar } from "./noticias";
 
-export function renderNoticiasPublicas(request: Request, env: Ambiente): Promise<Response> {
-  return env.ASSETS.fetch(request);
-}
-
 async function api(request: Request, url: URL, env: Ambiente, ctx: ExecutionContext): Promise<Response> {
   const caminho = url.pathname.replace(/\/$/, "");
   const { method } = request;
@@ -43,7 +39,14 @@ async function api(request: Request, url: URL, env: Ambiente, ctx: ExecutionCont
       throw new ErroHttp(403, "Origem da solicitação inválida.");
     }
     const email = await exigirSessao(request, env);
-    if (adminNoticias) return administrarNoticias(request, env.DB, adminNoticias[1]);
+    if (adminNoticias) {
+      const resposta = await administrarNoticias(request, env.DB, adminNoticias[1]);
+      // Notícia criada, editada ou apagada: pede à Cloudflare para gerar o site de novo (leva uns 2 minutos).
+      if (method !== "GET" && resposta.ok && env.DEPLOY_HOOK_URL) {
+        ctx.waitUntil(fetch(env.DEPLOY_HOOK_URL, { method: "POST" }).then(() => undefined, () => console.error("Falha ao acionar a publicação do site.")));
+      }
+      return resposta;
+    }
     if (caminho === "/api/admin/eu") {
       return method === "GET" ? json({ email }) : metodoNaoPermitido("GET");
     }
@@ -63,9 +66,6 @@ export default {
       }
       if (pathname === "/midia" || pathname.startsWith("/midia/")) {
         return await servirMidia(request, env.MIDIA, pathname.slice("/midia/".length));
-      }
-      if (pathname === "/noticias" || pathname.startsWith("/noticias/")) {
-        return await renderNoticiasPublicas(request, env);
       }
       if (pathname === "/admin/entrar" || pathname === "/admin/entrar/") {
         const asset = await env.ASSETS.fetch(request);

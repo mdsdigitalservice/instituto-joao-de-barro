@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { eixos, eixosIntro, numeros, proposito, quemSomos } from "@/content/institucional";
 import { projetos } from "@/content/projetos";
-import { dataPorExtenso, noticias } from "@/content/noticias";
+import { carregarNoticias, dataPorExtenso } from "@/content/noticias";
 import { CartaoProjeto } from "@/components/CartaoProjeto";
 import { ChamadaParceria } from "@/components/ChamadaParceria";
 import { Seta } from "@/components/Icones";
@@ -16,7 +16,8 @@ const slides = [
   ["hero/no-gramado.jpg", "58% 55%"],
 ];
 
-export default function Inicio() {
+export default async function Inicio() {
+  const noticias = await carregarNoticias();
   const destaque = projetos.find((p) => p.slug === "karate-em-movimento")!;
   const outros = projetos.filter((p) => p.slug !== destaque.slug);
 
@@ -129,7 +130,7 @@ export default function Inicio() {
           <div className="home-noticias">
             {noticias.slice(0, 2).map((n) => (
               <article key={n.slug} className="home-noticia">
-                <img src={img(n.capa.arquivo)} alt="" loading="lazy" />
+                <img src={n.capa.arquivo} alt="" loading="lazy" />
                 <div>
                   <p className="eyebrow"><time dateTime={n.data}>{dataPorExtenso(n.data)}</time></p>
                   <h3><Link href={`/noticias/${n.slug}/`}>{n.titulo}</Link></h3>
