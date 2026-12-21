@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { eixos } from "@/content/institucional";
-import { projetoPorSlug, projetos, type Secao, statusRotulo } from "@/content/projetos";
+import { carregarProjetos, projetoDaLista, type Secao, statusRotulo } from "@/content/projetos";
 import { DOCS } from "@/content/transparencia";
 import { CapaProjeto, CartaoProjeto } from "@/components/CartaoProjeto";
 import { ChamadaParceria } from "@/components/ChamadaParceria";
@@ -12,12 +12,12 @@ import { img } from "@/lib/base";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export function generateStaticParams() {
-  return projetos.map((p) => ({ slug: p.slug }));
+export async function generateStaticParams() {
+  return (await carregarProjetos()).map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = projetoPorSlug((await params).slug);
+  const p = projetoDaLista(await carregarProjetos(), (await params).slug);
   return p ? { title: p.titulo, description: p.resumo } : {};
 }
 
@@ -94,7 +94,8 @@ function BlocoSecao({ s }: { s: Secao }) {
 }
 
 export default async function PaginaProjeto({ params }: Props) {
-  const p = projetoPorSlug((await params).slug);
+  const projetos = await carregarProjetos();
+  const p = projetoDaLista(projetos, (await params).slug);
   if (!p) notFound();
   const eixo = eixos.find((e) => e.id === p.eixo)!;
   const relacionados = [
@@ -189,7 +190,7 @@ export default async function PaginaProjeto({ params }: Props) {
             <p className="lead">{p.galeriaTexto}</p>
           </div>
           {p.fotos.length > 0 ? (
-            <Galeria fotos={p.fotos.map((f) => img(`projetos/${p.slug}/${f}`))} titulo={p.titulo} />
+            <Galeria fotos={p.fotos} titulo={p.titulo} />
           ) : (
             <div className="vazio"><p><b>As fotos deste projeto serão publicadas em breve.</b></p><p>Enquanto isso, acompanhe as novidades no Instagram do Instituto.</p></div>
           )}

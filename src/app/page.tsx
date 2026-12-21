@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { eixos, eixosIntro, numeros, proposito, quemSomos } from "@/content/institucional";
-import { projetos } from "@/content/projetos";
+import { carregarProjetos } from "@/content/projetos";
 import { carregarNoticias, dataPorExtenso } from "@/content/noticias";
 import { CartaoProjeto } from "@/components/CartaoProjeto";
 import { ChamadaParceria } from "@/components/ChamadaParceria";
@@ -18,6 +18,7 @@ const slides = [
 
 export default async function Inicio() {
   const noticias = await carregarNoticias();
+  const projetos = await carregarProjetos();
   const destaque = projetos.find((p) => p.slug === "karate-em-movimento")!;
   const outros = projetos.filter((p) => p.slug !== destaque.slug);
 

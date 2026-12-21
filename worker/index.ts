@@ -3,6 +3,7 @@ import type { Ambiente } from "./env";
 import { ErroHttp, json, metodoNaoPermitido } from "./http";
 import { enviarMidia, servirMidia } from "./midia";
 import { administrarNoticias, buscar, listar } from "./noticias";
+import { administrarProjetos, edicoes } from "./projetos";
 
 async function api(request: Request, url: URL, env: Ambiente, ctx: ExecutionContext): Promise<Response> {
   const caminho = url.pathname.replace(/\/$/, "");
@@ -33,15 +34,23 @@ async function api(request: Request, url: URL, env: Ambiente, ctx: ExecutionCont
     return publica[1] ? buscar(env.DB, publica[1], true) : listar(env.DB, true);
   }
 
+  if (caminho === "/api/projetos") {
+    if (method !== "GET") return metodoNaoPermitido("GET");
+    return edicoes(env.DB);
+  }
+
+  const adminProjetos = /^\/api\/admin\/projetos(?:\/([a-z0-9-]{1,120}))?$/.exec(caminho);
   const adminNoticias = /^\/api\/admin\/noticias(?:\/([a-z0-9-]+))?$/.exec(caminho);
-  if (adminNoticias || caminho === "/api/admin/eu" || caminho === "/api/admin/upload") {
+  if (adminNoticias || adminProjetos || caminho === "/api/admin/eu" || caminho === "/api/admin/upload") {
     if (method !== "GET" && !origemValida) {
       throw new ErroHttp(403, "Origem da solicitação inválida.");
     }
     const email = await exigirSessao(request, env);
-    if (adminNoticias) {
-      const resposta = await administrarNoticias(request, env.DB, adminNoticias[1]);
-      // Notícia criada, editada ou apagada: pede à Cloudflare para gerar o site de novo (leva uns 2 minutos).
+    if (adminNoticias || adminProjetos) {
+      const resposta = adminProjetos
+        ? await administrarProjetos(request, env.DB, adminProjetos[1])
+        : await administrarNoticias(request, env.DB, adminNoticias![1]);
+      // Notícia ou projeto alterado: pede à Cloudflare para gerar o site de novo (leva uns 2 minutos).
       if (method !== "GET" && resposta.ok && env.DEPLOY_HOOK_URL) {
         ctx.waitUntil(fetch(env.DEPLOY_HOOK_URL, { method: "POST" }).then(() => undefined, () => console.error("Falha ao acionar a publicação do site.")));
       }

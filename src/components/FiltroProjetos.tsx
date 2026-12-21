@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import { eixos, type EixoId } from "@/content/institucional";
-import { projetos, type Status } from "@/content/projetos";
+import { type Projeto, type Status } from "@/content/projetos";
 import { CartaoProjeto } from "./CartaoProjeto";
 
-export function FiltroProjetos() {
+export function FiltroProjetos({ projetos }: { projetos: Projeto[] }) {
   const [eixo, setEixo] = useState<EixoId | "todos">("todos");
   const [status, setStatus] = useState<Status | "todos">("todos");
   const lista = projetos.filter((p) => (eixo === "todos" || p.eixo === eixo) && (status === "todos" || p.status === status));

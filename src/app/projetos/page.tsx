@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { atuacaoContinuada, projetos, projetosIntro } from "@/content/projetos";
+import { atuacaoContinuada, carregarProjetos, projetosIntro } from "@/content/projetos";
 import { CabecaPagina } from "@/components/CabecaPagina";
 import { ChamadaParceria } from "@/components/ChamadaParceria";
 import { FiltroProjetos } from "@/components/FiltroProjetos";
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   description: "Projetos e ações do Instituto João de Barro em esporte, cultura, cidadania e empreendedorismo feminino em Mato Grosso.",
 };
 
-export default function Projetos() {
+export default async function Projetos() {
+  const projetos = await carregarProjetos();
   const k = projetos.find((p) => p.slug === "karate-em-movimento")!;
   return (
     <>
@@ -47,7 +48,7 @@ export default function Projetos() {
             <p className="eyebrow">Todos os projetos</p>
             <h2 className="titulo">Ações que constroem oportunidades</h2>
           </div>
-          <FiltroProjetos />
+          <FiltroProjetos projetos={projetos} />
         </div>
       </section>
 

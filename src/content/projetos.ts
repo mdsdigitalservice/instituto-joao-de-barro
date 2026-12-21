@@ -599,3 +599,25 @@ export const projetos: Projeto[] = [
 
 export const projetoPorSlug = (slug: string) => projetos.find((p) => p.slug === slug);
 export const statusRotulo: Record<Status, string> = { execucao: "Em execução", realizado: "Realizado" };
+
+// Junta o conteúdo original de um projeto com as edições do painel e deixa os caminhos de imagem absolutos.
+export function aplicarEdicao(p: Projeto, e?: Partial<Projeto>): Projeto {
+  const m: Projeto = { ...p, ...e, slug: p.slug, eixo: p.eixo };
+  const capa = m.capa ? (m.capa.startsWith("/") ? m.capa : `/img/${m.capa}`) : undefined;
+  const fotos = m.fotos.map((f) => (f.startsWith("/") ? f : `/img/projetos/${p.slug}/${f}`));
+  return { ...m, capa: capa || undefined, fotos };
+}
+
+// Edições feitas no painel (D1), misturadas ao conteúdo acima na hora de gerar o site. Se o painel não responder, vale o conteúdo do código.
+// Caminhos de imagem saem sempre absolutos (/img/... ou /midia/...).
+export async function carregarProjetos(): Promise<Projeto[]> {
+  let edicoes: Record<string, Partial<Projeto>> = {};
+  try {
+    const r = await fetch("https://institutojoaodebarro.org.br/api/projetos", { signal: AbortSignal.timeout(8000), cache: "no-store" });
+    const dados: unknown = r.ok && (r.headers.get("content-type") ?? "").includes("json") ? await r.json() : null;
+    if (dados && typeof dados === "object" && !Array.isArray(dados)) edicoes = dados as Record<string, Partial<Projeto>>;
+  } catch {}
+  return projetos.map((p) => aplicarEdicao(p, edicoes[p.slug]));
+}
+
+export const projetoDaLista = (lista: Projeto[], slug: string) => lista.find((p) => p.slug === slug);
