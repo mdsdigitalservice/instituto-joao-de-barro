@@ -611,13 +611,13 @@ export function aplicarEdicao(p: Projeto, e?: Partial<Projeto>): Projeto {
 // Edições feitas no painel (D1), misturadas ao conteúdo acima na hora de gerar o site. Se o painel não responder, vale o conteúdo do código.
 // Caminhos de imagem saem sempre absolutos (/img/... ou /midia/...).
 export async function carregarProjetos(): Promise<Projeto[]> {
-  let edicoes: Record<string, Partial<Projeto>> = {};
+  let edicoes: Record<string, Partial<Projeto> & { ativo?: boolean; removido?: boolean }> = {};
   try {
     const r = await fetch("https://institutojoaodebarro.org.br/api/projetos", { signal: AbortSignal.timeout(8000), cache: "no-store" });
     const dados: unknown = r.ok && (r.headers.get("content-type") ?? "").includes("json") ? await r.json() : null;
     if (dados && typeof dados === "object" && !Array.isArray(dados)) edicoes = dados as Record<string, Partial<Projeto>>;
   } catch {}
-  return projetos.map((p) => aplicarEdicao(p, edicoes[p.slug]));
+  return projetos.filter((p) => edicoes[p.slug]?.ativo !== false && !edicoes[p.slug]?.removido).map((p) => aplicarEdicao(p, edicoes[p.slug]));
 }
 
 export const projetoDaLista = (lista: Projeto[], slug: string) => lista.find((p) => p.slug === slug);

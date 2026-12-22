@@ -35,6 +35,14 @@ function imagem(valor: unknown): string {
 function limpar(dados: Record<string, unknown>): Record<string, unknown> {
   const o: Record<string, unknown> = {};
   const tem = (k: string) => dados[k] !== undefined;
+  if (tem("ativo")) {
+    if (typeof dados.ativo !== "boolean") throw new ErroHttp(400, "Valor inv·lido para ativo.");
+    o.ativo = dados.ativo;
+  }
+  if (tem("removido")) {
+    if (typeof dados.removido !== "boolean") throw new ErroHttp(400, "Valor inv·lido para removido.");
+    o.removido = dados.removido;
+  }
   if (tem("titulo")) o.titulo = texto(dados.titulo, "O t√≠tulo", 200);
   if (tem("rotulo")) o.rotulo = texto(dados.rotulo, "O r√≥tulo", 200);
   if (tem("periodoCurto")) o.periodoCurto = texto(dados.periodoCurto, "O per√≠odo", 100);

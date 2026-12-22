@@ -13,3 +13,7 @@ export function BotaoIcone({ titulo, onClick, href, perigo, desativado, children
   if (href) return <a className={cls} href={href} target="_blank" rel="noopener" title={titulo} aria-label={titulo}>{children}</a>;
   return <button type="button" className={cls} onClick={onClick} disabled={desativado} title={titulo} aria-label={titulo}>{children}</button>;
 }
+
+export function Chave({ ligado, rotulo, onClick, desativado }: { ligado: boolean; rotulo: string; onClick: () => void; desativado?: boolean }) {
+  return <button type="button" role="switch" aria-checked={ligado} className="admin-chave" onClick={onClick} disabled={desativado} title={rotulo} aria-label={rotulo}><span /></button>;
+}

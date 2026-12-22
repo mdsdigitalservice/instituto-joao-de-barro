@@ -691,3 +691,10 @@ html:has(.admin-app) body, .admin:has(.admin-app) { background: #f3ebdf; }
 .admin-ic.perigo:hover { background: #fbe4e1; color: #b3261e; }
 .admin-ic:disabled { opacity: .4; cursor: default; }
 .admin-ic:focus-visible { outline: 2px solid #1c1713; outline-offset: 1px; }
+.admin-chave { position: relative; flex: none; width: 44px; height: 26px; margin: 0 6px; border: 0; border-radius: 999px; background: #c9c1b6; cursor: pointer; transition: background .2s; }
+.admin-chave span { position: absolute; top: 2px; left: 2px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+.admin-chave[aria-checked="true"] { background: #34c759; }
+.admin-chave[aria-checked="true"] span { transform: translateX(18px); }
+.admin-chave:disabled { opacity: .5; cursor: default; }
+.admin-chave:focus-visible { outline: 2px solid #1c1713; outline-offset: 2px; }
+.admin-lista li.inativo .admin-thumb, .admin-lista li.inativo .admin-item { opacity: .55; }

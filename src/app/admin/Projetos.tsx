@@ -5,7 +5,7 @@ import { aplicarEdicao, projetos, statusRotulo, type Projeto } from "@/content/p
 import { eixos } from "@/content/institucional";
 import { api, deLinhas, deParagrafos, dePares, enviarFoto, linhas, paraPares } from "./api";
 import { Fotos } from "./Fotos";
-import { BotaoIcone, IcEditar, IcVer } from "./Icones";
+import { BotaoIcone, Chave, IcApagar, IcEditar, IcPublicar, IcVer } from "./Icones";
 
 type Edicoes = Record<string, Partial<Projeto>>;
 
@@ -54,6 +54,27 @@ export function ProjetosPainel({ avisar }: { avisar: (m: string) => void }) {
   const atual = (s: string) => aplicarEdicao(projetos.find((p) => p.slug === s)!, edicoes?.[s]);
   const original = (s: string) => aplicarEdicao(projetos.find((p) => p.slug === s)!);
 
+  const marcas = (s: string) => { const e = (edicoes?.[s] ?? {}) as Record<string, unknown>; return Object.fromEntries(Object.entries(e).filter(([k]) => k === "ativo" || k === "removido")); };
+  async function gravar(s: string, dados: Record<string, unknown>) {
+    if (Object.keys(dados).length) await api(`/api/admin/projetos/${s}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(dados) });
+    else await api(`/api/admin/projetos/${s}`, { method: "DELETE" });
+  }
+  async function alternar(s: string, ativo: boolean) {
+    const e = { ...((edicoes?.[s] ?? {}) as Record<string, unknown>) };
+    if (ativo) delete e.ativo; else e.ativo = false;
+    try { await gravar(s, e); await carregar(); avisar(ativo ? "Projeto ativado. Aparece no site em cerca de 2 minutos." : "Projeto desativado. Sai do site em cerca de 2 minutos."); } catch (er) { setMsg((er as Error).message); }
+  }
+  async function apagar(s: string, titulo: string) {
+    if (!confirm(`Apagar “${titulo}” do site? Ele some das páginas e só pode ser recuperado aqui, pelo botão de recuperar.`)) return;
+    const e = { ...((edicoes?.[s] ?? {}) as Record<string, unknown>), removido: true };
+    try { await gravar(s, e); await carregar(); avisar("Projeto apagado. O site é atualizado em cerca de 2 minutos."); } catch (er) { setMsg((er as Error).message); }
+  }
+  async function recuperar(s: string) {
+    const e = { ...((edicoes?.[s] ?? {}) as Record<string, unknown>) };
+    delete e.removido;
+    try { await gravar(s, e); await carregar(); avisar("Projeto recuperado. Volta ao site em cerca de 2 minutos."); } catch (er) { setMsg((er as Error).message); }
+  }
+
   function abrir(s: string) { setSlug(s); setF(paraForm(atual(s))); setSujo(false); setMsg(""); }
   function fechar() { if (!sujo || confirm("Descartar as alterações que ainda não foram salvas?")) setSlug(null); }
   const campo = <K extends keyof Form>(k: K, v: Form[K]) => { setF((x) => (x ? { ...x, [k]: v } : x)); setSujo(true); };
@@ -67,8 +88,7 @@ export function ProjetosPainel({ avisar }: { avisar: (m: string) => void }) {
     const diff = Object.fromEntries(Object.keys(novo).filter((k) => JSON.stringify(novo[k]) !== JSON.stringify(base[k])).map((k) => [k, novo[k]]));
     setOcupado(true); setMsg("");
     try {
-      if (Object.keys(diff).length) await api(`/api/admin/projetos/${slug}`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(diff) });
-      else await api(`/api/admin/projetos/${slug}`, { method: "DELETE" });
+      await gravar(slug, { ...marcas(slug), ...diff });
       setSlug(null); setSujo(false); await carregar();
       avisar("Projeto salvo. O site é atualizado em cerca de 2 minutos.");
     } catch (e) { setMsg((e as Error).message); }
@@ -78,7 +98,7 @@ export function ProjetosPainel({ avisar }: { avisar: (m: string) => void }) {
   async function restaurar() {
     if (!slug || !confirm("Voltar este projeto ao texto e às fotos originais do site? As suas edições serão perdidas.")) return;
     setOcupado(true);
-    try { await api(`/api/admin/projetos/${slug}`, { method: "DELETE" }); setSlug(null); setSujo(false); await carregar(); avisar("Projeto restaurado ao original. O site é atualizado em cerca de 2 minutos."); }
+    try { await gravar(slug, marcas(slug)); setSlug(null); setSujo(false); await carregar(); avisar("Projeto restaurado ao original. O site é atualizado em cerca de 2 minutos."); }
     catch (e) { setMsg((e as Error).message); }
     setOcupado(false);
   }
@@ -159,16 +179,23 @@ export function ProjetosPainel({ avisar }: { avisar: (m: string) => void }) {
       <ul className="admin-lista">
         {projetos.map((o) => {
           const p = atual(o.slug);
+          const m = marcas(o.slug) as { ativo?: boolean; removido?: boolean };
+          const removido = !!m.removido;
+          const ativo = m.ativo !== false;
           return (
-            <li key={o.slug}>
+            <li key={o.slug} className={removido || !ativo ? "inativo" : undefined}>
               {p.capa && <img className="admin-thumb" src={p.capa} alt="" loading="lazy" />}
               <div className="admin-item">
                 <strong>{p.titulo}</strong>
-                <span>{statusRotulo[p.status]} · {p.fotos.length} fotos {edicoes?.[o.slug] && <i className="admin-selo ok">Editado</i>}</span>
+                <span>{statusRotulo[p.status]} · {p.fotos.length} fotos {removido ? <i className="admin-selo">Apagado</i> : !ativo ? <i className="admin-selo">Desativado</i> : edicoes?.[o.slug] && Object.keys(edicoes[o.slug]).some((k) => k !== "ativo") && <i className="admin-selo ok">Editado</i>}</span>
               </div>
               <div className="admin-acoes">
-                <BotaoIcone titulo="Ver no site" href={`/projetos/${o.slug}/`}><IcVer /></BotaoIcone>
-                <BotaoIcone titulo="Editar" onClick={() => abrir(o.slug)} desativado={!edicoes}><IcEditar /></BotaoIcone>
+                {removido ? <BotaoIcone titulo="Recuperar projeto" onClick={() => recuperar(o.slug)}><IcPublicar /></BotaoIcone> : <>
+                  {ativo && <BotaoIcone titulo="Ver no site" href={`/projetos/${o.slug}/`}><IcVer /></BotaoIcone>}
+                  <BotaoIcone titulo="Editar" onClick={() => abrir(o.slug)} desativado={!edicoes}><IcEditar /></BotaoIcone>
+                  <Chave ligado={ativo} rotulo={ativo ? "Ativo no site — clique para desativar" : "Desativado — clique para ativar"} onClick={() => alternar(o.slug, !ativo)} desativado={!edicoes} />
+                  <BotaoIcone titulo="Apagar" perigo onClick={() => apagar(o.slug, p.titulo)} desativado={!edicoes}><IcApagar /></BotaoIcone>
+                </>}
               </div>
             </li>
           );

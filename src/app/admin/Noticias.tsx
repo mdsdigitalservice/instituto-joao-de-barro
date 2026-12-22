@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { api, dataBR, deParagrafos, enviarFoto, slugDe } from "./api";
 import { Fotos } from "./Fotos";
-import { BotaoIcone, IcApagar, IcDespublicar, IcEditar, IcPublicar, IcVer } from "./Icones";
+import { BotaoIcone, Chave, IcApagar, IcEditar, IcVer } from "./Icones";
 
 type Noticia = {
   id?: string; slug: string; data: string; titulo: string; resumo: string; paragrafos: string[];
@@ -140,7 +140,7 @@ export function Noticias({ avisar, novo = 0 }: { avisar: (m: string) => void; no
             <div className="admin-acoes">
               {n.publicada && <BotaoIcone titulo="Ver no site" href={`/noticias/${n.slug}/`}><IcVer /></BotaoIcone>}
               <BotaoIcone titulo="Editar" onClick={() => abrir(n)}><IcEditar /></BotaoIcone>
-              <BotaoIcone titulo={n.publicada ? "Despublicar" : "Publicar"} onClick={() => alternar(n)}>{n.publicada ? <IcDespublicar /> : <IcPublicar />}</BotaoIcone>
+              <Chave ligado={n.publicada} rotulo={n.publicada ? "Ativa no site — clique para desativar" : "Desativada — clique para ativar"} onClick={() => alternar(n)} />
               <BotaoIcone titulo="Apagar" perigo onClick={() => apagar(n)}><IcApagar /></BotaoIcone>
             </div>
           </li>
