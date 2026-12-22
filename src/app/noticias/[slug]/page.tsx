@@ -1,4 +1,6 @@
 import type React from "react";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -32,7 +34,18 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const n = noticiaPorSlug(await carregarNoticias(), (await params).slug);
-  return n ? { title: n.titulo, description: n.resumo } : {};
+  if (!n) return {};
+  // Miniatura (WhatsApp etc.): og.jpg 1200x630 da pasta da notícia, se existir; senão a própria capa.
+  const og = `/img/noticias/${n.slug}/og.jpg`;
+  const temOg = existsSync(join(process.cwd(), "public", og));
+  const imagem = temOg ? { url: og, width: 1200, height: 630 } : { url: n.capa.arquivo };
+  return {
+    title: n.titulo,
+    description: n.resumo,
+    alternates: { canonical: `/noticias/${n.slug}/` },
+    openGraph: { title: n.titulo, description: n.resumo, type: "article", locale: "pt_BR", url: `/noticias/${n.slug}/`, images: [{ ...imagem, alt: n.capa.legenda }] },
+    twitter: { card: "summary_large_image", title: n.titulo, description: n.resumo, images: [imagem.url] },
+  };
 }
 
 export default async function PaginaNoticia({ params }: Props) {
