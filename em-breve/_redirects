@@ -1,3 +1,7 @@
 # Endereços antigos (/site) vão para a raiz.
 /site / 301
 /site/* /:splat 301
+
+# Painel administrativo: /admin passou a ser /painel (inclui links de acesso antigos).
+/admin /painel/ 301
+/admin/* /painel/:splat 301

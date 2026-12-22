@@ -97,7 +97,7 @@ export default {
       if (pathname === "/midia" || pathname.startsWith("/midia/")) {
         return await servirMidia(request, env.MIDIA, pathname.slice("/midia/".length));
       }
-      if (pathname === "/admin/entrar" || pathname === "/admin/entrar/") {
+      if (pathname === "/painel/entrar" || pathname === "/painel/entrar/") {
         const asset = await env.ASSETS.fetch(request);
         const resposta = new Response(asset.body, asset);
         resposta.headers.set("Referrer-Policy", "no-referrer");

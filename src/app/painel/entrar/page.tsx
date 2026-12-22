@@ -14,7 +14,7 @@ export default function Entrar() {
     setEstado("enviando");
     try {
       const r = await fetch("/api/auth/entrar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ token }) });
-      if (r.ok) { window.location.replace("/admin/"); return; }
+      if (r.ok) { window.location.replace("/painel/"); return; }
     } catch {}
     setEstado("erro");
   }
@@ -25,12 +25,12 @@ export default function Entrar() {
       <span className="eyebrow">Área restrita</span>
       <h1>Painel de notícias</h1>
       {!token ? (
-        <p>Link inválido. <a href="/admin/">Pedir um novo link</a></p>
+        <p>Link inválido. <a href="/painel/">Pedir um novo link</a></p>
       ) : (
         <>
           <p>Clique para entrar no painel.</p>
           <button className="btn admin-largo" onClick={entrar} disabled={estado === "enviando"}>{estado === "enviando" ? "Entrando..." : "Entrar"}</button>
-          {estado === "erro" && <p className="admin-erro">Link vencido ou já usado. <a href="/admin/">Pedir um novo link</a></p>}
+          {estado === "erro" && <p className="admin-erro">Link vencido ou já usado. <a href="/painel/">Pedir um novo link</a></p>}
         </>
       )}
     </section>

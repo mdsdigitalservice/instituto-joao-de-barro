@@ -7,7 +7,7 @@
     "directory": "./em-breve",
     "not_found_handling": "404-page",
     "binding": "ASSETS",
-    "run_worker_first": ["/api", "/api/*", "/admin/entrar", "/admin/entrar/", "/midia", "/midia/*"]
+    "run_worker_first": ["/api", "/api/*", "/painel/entrar", "/painel/entrar/", "/midia", "/midia/*"]
   },
   "vars": {
     // E-mails com acesso ao painel (separados por vírgula). Cada um precisa estar verificado no Email Routing.

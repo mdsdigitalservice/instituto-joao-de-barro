@@ -13,7 +13,7 @@ npx wrangler dev --local --ip 127.0.0.1 --port 8787 --env-file .env.local
 
 O Wrangler simula o envio do e-mail e mostra no log o caminho do arquivo com o link. Se a configuração local omitir o binding `EMAIL`, o Worker imprime o link no console. Abra o endereço indicado em `ORIGEM_LOCAL`. As chamadas POST, PUT e DELETE do navegador usam a mesma origem. Ao testar com curl, envie o cabeçalho `Origin: http://127.0.0.1:8787`.
 
-O link abre `/admin/entrar/`. A página deve enviar o token em JSON para `POST /api/auth/entrar`. O limite de envio é de um link por minuto e dez em qualquer janela de 24 horas. As listas da API retornam arrays de notícias. A edição por PUT recebe todos os campos da notícia, exceto o ID e os horários preenchidos pelo Worker.
+O painel fica em `/painel` (o antigo `/admin` redireciona). O link abre `/painel/entrar/`. A página deve enviar o token em JSON para `POST /api/auth/entrar`. O limite de envio é de um link por minuto e dez em qualquer janela de 24 horas. As listas da API retornam arrays de notícias. A edição por PUT recebe todos os campos da notícia, exceto o ID e os horários preenchidos pelo Worker.
 
 ## Antes de publicar
 

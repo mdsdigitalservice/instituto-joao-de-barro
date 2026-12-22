@@ -106,7 +106,7 @@ export async function enviarLink(env: Ambiente, pedido?: string): Promise<void> 
   ]);
   if (reserva.meta.changes === 0) return;
 
-  const link = new URL("/admin/entrar/", local?.origin ?? env.ORIGEM_PUBLICA);
+  const link = new URL("/painel/entrar/", local?.origin ?? env.ORIGEM_PUBLICA);
   link.searchParams.set("token", token);
   if (!env.EMAIL) {
     console.log(`Link de acesso local: ${link.href}`);
