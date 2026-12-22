@@ -1,3 +1,4 @@
+import { dadosDoPainel } from "@/lib/painel-api";
 // Transparência: documentos oficiais e parcerias (arquivos servidos na raiz do domínio, em /documentos).
 // Fonte das parcerias: extratos publicados nos Diários Oficiais e instrumentos assinados.
 
@@ -18,11 +19,8 @@ const brData = (d: string) => d.split("-").reverse().join("/");
 
 // Documentos do painel (D1). Se a API não responder na hora de gerar o site, vale a lista do código.
 export async function carregarDocumentos(): Promise<DocumentoSite[]> {
-  try {
-    const r = await fetch("https://institutojoaodebarro.org.br/api/documentos", { signal: AbortSignal.timeout(8000), cache: "no-store" });
-    const dados: unknown = r.ok && (r.headers.get("content-type") ?? "").includes("json") ? await r.json() : null;
-    if (Array.isArray(dados)) return dados.map((d) => ({ ...d, data: brData(d.data) }));
-  } catch {}
+  const dados = await dadosDoPainel("/api/documentos");
+  if (Array.isArray(dados)) return dados.map((d) => ({ ...d, data: brData(d.data) }));
   return documentos.map((d) => ({ id: d.arquivo, titulo: d.titulo, categoria: d.categoria, data: d.data, descricao: d.descricao, paginas: d.paginas, pdf: `${DOCS}/${d.arquivo}.pdf`, capa: `${DOCS}/capas/${d.arquivo}.jpg` }));
 }
 
@@ -416,11 +414,8 @@ export type ParceriaSite = Omit<Parceria, "arquivo" | "vigencia"> & { id: string
 
 // Parcerias do painel (D1). Se a API não responder na hora de gerar o site, vale a lista do código.
 export async function carregarParcerias(): Promise<ParceriaSite[]> {
-  try {
-    const r = await fetch("https://institutojoaodebarro.org.br/api/parcerias", { signal: AbortSignal.timeout(8000), cache: "no-store" });
-    const dados: unknown = r.ok && (r.headers.get("content-type") ?? "").includes("json") ? await r.json() : null;
-    if (Array.isArray(dados)) return dados as ParceriaSite[];
-  } catch {}
+  const dados = await dadosDoPainel("/api/parcerias");
+  if (Array.isArray(dados)) return dados as ParceriaSite[];
   return parcerias.map(({ arquivo, vigencia, ...x }) => ({
     ...x,
     id: arquivo,

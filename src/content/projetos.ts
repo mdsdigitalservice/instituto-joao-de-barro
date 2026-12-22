@@ -1,3 +1,4 @@
+import { dadosDoPainel } from "@/lib/painel-api";
 // Projetos do Instituto (fonte: documento "TEXTOS - PARA SITE", pasta IJB - SITE).
 // Para incluir fotos: coloque os arquivos em public/img/projetos/<slug>/ e liste-os em `fotos`.
 
@@ -612,11 +613,8 @@ export function aplicarEdicao(p: Projeto, e?: Partial<Projeto>): Projeto {
 // Caminhos de imagem saem sempre absolutos (/img/... ou /midia/...).
 export async function carregarProjetos(): Promise<Projeto[]> {
   let edicoes: Record<string, Partial<Projeto> & { ativo?: boolean; removido?: boolean }> = {};
-  try {
-    const r = await fetch("https://institutojoaodebarro.org.br/api/projetos", { signal: AbortSignal.timeout(8000), cache: "no-store" });
-    const dados: unknown = r.ok && (r.headers.get("content-type") ?? "").includes("json") ? await r.json() : null;
-    if (dados && typeof dados === "object" && !Array.isArray(dados)) edicoes = dados as Record<string, Partial<Projeto>>;
-  } catch {}
+  const dados = await dadosDoPainel("/api/projetos");
+  if (dados && typeof dados === "object" && !Array.isArray(dados)) edicoes = dados as Record<string, Partial<Projeto> & { ativo?: boolean; removido?: boolean }>;
   return projetos.filter((p) => edicoes[p.slug]?.ativo !== false && !edicoes[p.slug]?.removido).map((p) => aplicarEdicao(p, edicoes[p.slug]));
 }
 

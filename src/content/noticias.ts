@@ -1,3 +1,4 @@
+import { dadosDoPainel } from "@/lib/painel-api";
 // Notícias (fonte: pasta NOTICIAS do Drive). A mais recente vem primeiro.
 // Para publicar outra: coloque as fotos em public/img/noticias/<slug>/ e acrescente um item aqui.
 
@@ -106,11 +107,8 @@ const absoluto = (a: string) => (a.startsWith("/") ? a : `/img/${a}`);
 // Os caminhos das fotos saem sempre absolutos (/img/... ou /midia/...).
 export async function carregarNoticias(): Promise<Noticia[]> {
   let lista: Noticia[] = noticias;
-  try {
-    const r = await fetch("https://institutojoaodebarro.org.br/api/noticias", { signal: AbortSignal.timeout(8000), cache: "no-store" });
-    const dados: unknown = r.ok && (r.headers.get("content-type") ?? "").includes("json") ? await r.json() : null;
-    if (Array.isArray(dados) && dados.length) lista = dados as Noticia[];
-  } catch {}
+  const dados = await dadosDoPainel("/api/noticias");
+  if (Array.isArray(dados) && dados.length) lista = dados as Noticia[];
   return lista
     .map((n) => ({ ...n, capa: { ...n.capa, arquivo: absoluto(n.capa.arquivo) }, fotos: n.fotos.map(absoluto) }))
     .sort((x, y) => y.data.localeCompare(x.data));
