@@ -18,8 +18,13 @@ function decodificarBase64Url(valor: string): Uint8Array<ArrayBuffer> {
 
 const cabecalhoJwt = base64Url(encoder.encode(JSON.stringify({ alg: "HS256", typ: "JWT" })));
 
+// ADMIN_EMAIL aceita vários e-mails separados por vírgula; todos têm o mesmo acesso.
+function emailsAdmin(env: Ambiente): string[] {
+  return env.ADMIN_EMAIL.split(",").map((e) => e.trim().toLowerCase()).filter(Boolean);
+}
+
 function emailAdmin(env: Ambiente): string {
-  return env.ADMIN_EMAIL.toLowerCase();
+  return emailsAdmin(env)[0];
 }
 
 function origemLocal(env: Ambiente): URL | undefined {
@@ -73,15 +78,17 @@ export async function exigirSessao(request: Request, env: Ambiente): Promise<str
   } catch {
     throw invalida;
   }
-  const email = emailAdmin(env);
-  if (!objeto(payload) || payload.sub !== email || typeof payload.exp !== "number"
+  if (!objeto(payload) || typeof payload.sub !== "string" || !emailsAdmin(env).includes(payload.sub) || typeof payload.exp !== "number"
     || !Number.isSafeInteger(payload.exp) || payload.exp <= Math.floor(Date.now() / 1000)) {
     throw invalida;
   }
-  return email;
+  return payload.sub;
 }
 
-export async function enviarLink(env: Ambiente): Promise<void> {
+export async function enviarLink(env: Ambiente, pedido?: string): Promise<void> {
+  // Com e-mail informado, o link só vai para ele, e só se estiver autorizado. Sem e-mail, vai para o primeiro da lista.
+  const destino = pedido ? pedido.trim().toLowerCase() : emailAdmin(env);
+  if (!emailsAdmin(env).includes(destino)) return;
   const local = origemLocal(env);
   if (!local && !env.EMAIL) throw new Error("Binding EMAIL indisponível.");
 
@@ -108,7 +115,7 @@ export async function enviarLink(env: Ambiente): Promise<void> {
 
   await env.EMAIL.send({
     from: env.EMAIL_REMETENTE,
-    to: emailAdmin(env),
+    to: destino,
     subject: "Acesso ao painel do Instituto João de Barro",
     text: `Abra o link para entrar no painel. Ele vale por 24 horas e só pode ser usado uma vez.\n\n${link.href}`,
   });

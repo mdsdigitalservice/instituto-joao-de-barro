@@ -10,7 +10,8 @@
     "run_worker_first": ["/api", "/api/*", "/admin/entrar", "/admin/entrar/", "/midia", "/midia/*"]
   },
   "vars": {
-    "ADMIN_EMAIL": "contato@mdsdigital.com.br",
+    // E-mails com acesso ao painel (separados por vírgula). Cada um precisa estar verificado no Email Routing.
+    "ADMIN_EMAIL": "institutojoaodebarro.adm@gmail.com,contato@mdsdigital.com.br",
     "EMAIL_REMETENTE": "painel@institutojoaodebarro.org.br",
     "ORIGEM_PUBLICA": "https://institutojoaodebarro.org.br"
   },
@@ -24,7 +25,7 @@
   ],
   "r2_buckets": [{ "binding": "MIDIA", "bucket_name": "ijb-midia" }],
   "send_email": [
-    { "name": "EMAIL", "destination_address": "contato@mdsdigital.com.br" }
+    { "name": "EMAIL", "allowed_destination_addresses": ["institutojoaodebarro.adm@gmail.com", "contato@mdsdigital.com.br"] }
   ],
   // Domínios personalizados: a Cloudflare cria os registros de DNS e o certificado na publicação.
   "routes": [

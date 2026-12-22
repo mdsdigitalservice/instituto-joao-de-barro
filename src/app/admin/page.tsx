@@ -19,6 +19,7 @@ export default function Painel() {
   const [msg, setMsg] = useState("");
   const [ocupado, setOcupado] = useState(false);
   const [linkEnviado, setLinkEnviado] = useState(false);
+  const [email, setEmail] = useState("");
 
   const carregar = useCallback(async () => {
     try { await api("/api/admin/eu"); setSessao("dentro"); } catch { setSessao("fora"); }
@@ -26,9 +27,11 @@ export default function Painel() {
   useEffect(() => { carregar(); const h = location.hash.slice(1); if (h === "projetos" || h === "noticias" || h === "transparencia") setAba(h); }, [carregar]);
   const trocar = (a: Aba) => { setAba(a); setAviso(""); setMenu(false); history.replaceState(null, "", a === "inicio" ? "#" : `#${a}`); };
 
-  async function pedirLink() {
-    setOcupado(true);
-    try { await api("/api/auth/enviar", { method: "POST" }); setLinkEnviado(true); } catch (e) { setMsg((e as Error).message); }
+  async function pedirLink(e: React.FormEvent) {
+    e.preventDefault();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setMsg("Digite um e-mail válido."); return; }
+    setOcupado(true); setMsg("");
+    try { await api("/api/auth/enviar", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email.trim() }) }); setLinkEnviado(true); } catch (e) { setMsg((e as Error).message); }
     setOcupado(false);
   }
   async function sair() { await api("/api/auth/sair", { method: "POST" }).catch(() => {}); setSessao("fora"); setLinkEnviado(false); }
@@ -43,7 +46,7 @@ export default function Painel() {
         <h1>Painel de notícias</h1>
         {linkEnviado ? (
           <>
-            <p className="admin-ok"><strong>Pedido enviado.</strong> Se o e-mail do Instituto estiver autorizado, o link de acesso chega em instantes.</p>
+            <p className="admin-ok"><strong>Pedido enviado.</strong> Se o e-mail {email.trim()} estiver autorizado, o link de acesso chega em instantes.</p>
             <ol className="admin-passos">
               <li>Abra o e-mail cadastrado e procure a mensagem do Instituto João de Barro.</li>
               <li>Não achou? Olhe também o spam ou a lixeira.</li>
@@ -54,7 +57,11 @@ export default function Painel() {
         ) : (
           <>
             <p>Aqui a equipe do Instituto publica e edita as notícias do site. O acesso é por link enviado ao e-mail cadastrado, sem senha.</p>
-            <button className="btn admin-largo" onClick={pedirLink} disabled={ocupado}>{ocupado ? "Enviando..." : "Solicitar acesso"}</button>
+            <form className="admin-form-email" onSubmit={pedirLink} noValidate>
+              <label htmlFor="admin-email">E-mail cadastrado</label>
+              <input id="admin-email" type="email" inputMode="email" autoComplete="email" placeholder="seuemail@exemplo.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
+              <button className="btn admin-largo" type="submit" disabled={ocupado}>{ocupado ? "Enviando..." : "Solicitar acesso"}</button>
+            </form>
             <small className="admin-dica">Você receberá um link de uso único, válido por 24 horas.</small>
           </>
         )}

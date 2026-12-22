@@ -1,6 +1,6 @@
 import { entrar, enviarLink, exigirSessao, sair } from "./auth";
 import type { Ambiente } from "./env";
-import { ErroHttp, json, metodoNaoPermitido } from "./http";
+import { ErroHttp, json, lerJson, metodoNaoPermitido, objeto } from "./http";
 import { enviarMidia, servirMidia } from "./midia";
 import { administrarNoticias, buscar, listar } from "./noticias";
 import { administrarDocumentos, listarDocumentos } from "./documentos";
@@ -15,7 +15,10 @@ async function api(request: Request, url: URL, env: Ambiente, ctx: ExecutionCont
   if (caminho === "/api/auth/enviar") {
     if (method !== "POST") return metodoNaoPermitido("POST");
     if (origemValida) {
-      ctx.waitUntil(enviarLink(env).catch(() => {
+      const dados = request.headers.get("Content-Type")?.includes("application/json")
+        ? await lerJson(request, 1024).catch(() => null) : null;
+      const email = objeto(dados) && typeof dados.email === "string" && dados.email.length <= 254 ? dados.email : undefined;
+      ctx.waitUntil(enviarLink(env, email).catch(() => {
         console.error("Falha ao emitir o link de acesso.");
       }));
     }
