@@ -411,3 +411,21 @@ export const parcerias: Parceria[] = [
     "baixar": "Baixar Termo de Parceria"
   }
 ];
+
+export type ParceriaSite = Omit<Parceria, "arquivo" | "vigencia"> & { id: string; vigencia: string; pdf: string; capa: string };
+
+// Parcerias do painel (D1). Se a API não responder na hora de gerar o site, vale a lista do código.
+export async function carregarParcerias(): Promise<ParceriaSite[]> {
+  try {
+    const r = await fetch("https://institutojoaodebarro.org.br/api/parcerias", { signal: AbortSignal.timeout(8000), cache: "no-store" });
+    const dados: unknown = r.ok && (r.headers.get("content-type") ?? "").includes("json") ? await r.json() : null;
+    if (Array.isArray(dados)) return dados as ParceriaSite[];
+  } catch {}
+  return parcerias.map(({ arquivo, vigencia, ...x }) => ({
+    ...x,
+    id: arquivo,
+    vigencia: vigencia ?? (x.fim ? `${brData(x.inicio)} a ${brData(x.fim)}` : x.titulo.includes("Canta") ? "Vigência original até 30/09/2026" : "Justificativa publicada em 01/09/2026"),
+    pdf: `${DOCS}/parcerias/${arquivo}`,
+    capa: `${DOCS}/parcerias/capas/${arquivo.replace(".pdf", ".jpg")}`,
+  }));
+}

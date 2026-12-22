@@ -6,9 +6,9 @@ import { api } from "./api";
 import { Inicio } from "./Inicio";
 import { Noticias } from "./Noticias";
 import { ProjetosPainel } from "./Projetos";
-import { Documentos } from "./Documentos";
+import { Transparencia } from "./Transparencia";
 
-type Aba = "inicio" | "noticias" | "projetos" | "documentos";
+type Aba = "inicio" | "noticias" | "projetos" | "transparencia";
 
 export default function Painel() {
   const [sessao, setSessao] = useState<"carregando" | "fora" | "dentro">("carregando");
@@ -23,7 +23,7 @@ export default function Painel() {
   const carregar = useCallback(async () => {
     try { await api("/api/admin/eu"); setSessao("dentro"); } catch { setSessao("fora"); }
   }, []);
-  useEffect(() => { carregar(); const h = location.hash.slice(1); if (h === "projetos" || h === "noticias" || h === "documentos") setAba(h); }, [carregar]);
+  useEffect(() => { carregar(); const h = location.hash.slice(1); if (h === "projetos" || h === "noticias" || h === "transparencia") setAba(h); }, [carregar]);
   const trocar = (a: Aba) => { setAba(a); setAviso(""); setMenu(false); history.replaceState(null, "", a === "inicio" ? "#" : `#${a}`); };
 
   async function pedirLink() {
@@ -64,7 +64,7 @@ export default function Painel() {
     );
   }
 
-  const itens: [Aba, string][] = [["inicio", "Visão geral"], ["noticias", "Notícias"], ["projetos", "Projetos"], ["documentos", "Documentos oficiais"]];
+  const itens: [Aba, string][] = [["inicio", "Visão geral"], ["noticias", "Notícias"], ["projetos", "Projetos"], ["transparencia", "Transparência"]];
   return (
     <div className="admin-app">
       <aside className={menu ? "admin-lado aberto" : "admin-lado"}>
@@ -85,7 +85,7 @@ export default function Painel() {
         {aba === "inicio" && <Inicio ir={trocar} novaNoticia={() => { trocar("noticias"); setNovo((n) => n + 1); }} />}
         {aba === "noticias" && <Noticias avisar={setAviso} novo={novo} />}
         {aba === "projetos" && <ProjetosPainel avisar={setAviso} />}
-        {aba === "documentos" && <Documentos avisar={setAviso} />}
+        {aba === "transparencia" && <Transparencia avisar={setAviso} />}
       </main>
     </div>
   );

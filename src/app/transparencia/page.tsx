@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DOCS, carregarDocumentos, parcerias } from "@/content/transparencia";
+import { carregarDocumentos, carregarParcerias } from "@/content/transparencia";
 import { site } from "@/content/site";
 import { CabecaPagina } from "@/components/CabecaPagina";
 import { Baixar, Chevron, Olho } from "@/components/Icones";
@@ -10,10 +10,9 @@ export const metadata: Metadata = {
 };
 
 const HOJE = new Date().toISOString().slice(0, 10);
-const br = (d: string) => d.split("-").reverse().join("/");
 
 export default async function Transparencia() {
-  const documentos = await carregarDocumentos();
+  const [documentos, parcerias] = await Promise.all([carregarDocumentos(), carregarParcerias()]);
   return (
     <>
       <CabecaPagina
@@ -64,10 +63,10 @@ export default async function Transparencia() {
           <ul className="parcerias">
             {parcerias.map((x) => {
               const st = x.status ? { t: x.status, c: "pend" } : x.fim && x.fim < HOJE ? { t: "Encerrada", c: "fim" } : { t: "Em vigência", c: "vig" };
-              const vig = x.vigencia ?? (x.fim ? `${br(x.inicio)} a ${br(x.fim)}` : x.titulo.includes("Canta") ? "Vigência original até 30/09/2026" : "Justificativa publicada em 01/09/2026");
-              const arq = `${DOCS}/parcerias/${x.arquivo}`;
+              const vig = x.vigencia;
+              const arq = x.pdf;
               return (
-                <li key={x.titulo}>
+                <li key={x.id}>
                   <details className="parc">
                     <summary className="parc-cab">
                       <span className="parc-id">
@@ -92,7 +91,7 @@ export default async function Transparencia() {
                       </div>
                       <div className="parc-doc">
                         <a className="parc-doc-link" href={arq} data-pdf={`${x.documento} - ${x.titulo}`}>
-                          <span className="doc-capa"><img src={`${DOCS}/parcerias/capas/${x.arquivo.replace(".pdf", ".jpg")}`} alt="" loading="lazy" /><span className="doc-olho"><Olho /></span></span>
+                          <span className="doc-capa">{x.capa ? <img src={x.capa} alt="" loading="lazy" /> : <span className="doc-sem-capa" aria-hidden="true">PDF</span>}<span className="doc-olho"><Olho /></span></span>
                           <span className="doc-txt"><span className="doc-tit">{x.documento}</span><span className="doc-info">PDF · toque para visualizar</span></span>
                         </a>
                         <a className="doc-baixar" href={arq} download aria-label={x.baixar}><Baixar /></a>
