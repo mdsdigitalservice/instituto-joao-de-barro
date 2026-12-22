@@ -675,3 +675,19 @@ html:has(.admin-app) body, .admin:has(.admin-app) { background: #f3ebdf; }
 }
 .admin:has(.admin-app) { padding: 0; }
 .admin-passos { list-style: decimal; }
+
+/* Lista enxuta estilo WordPress */
+.admin-lista { gap: 0; background: #fff; border: 1px solid var(--linha); border-radius: 12px; overflow: hidden; }
+.admin-lista li { display: flex; flex-wrap: nowrap; align-items: center; gap: 12px; padding: 8px 14px; border: 0; border-bottom: 1px solid var(--linha); border-radius: 0; }
+.admin-lista li:last-child { border-bottom: 0; }
+.admin-lista li:hover { background: #faf6f0; }
+.admin-lista li > .admin-item { flex: 1; min-width: 0; gap: 2px; }
+.admin-lista li > .admin-item strong { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.admin-lista li > .admin-item span { font-size: 13px; }
+.admin-lista li > .admin-acoes { grid-column: auto; flex: none; display: flex; flex-wrap: nowrap; gap: 4px; }
+.admin-lista .admin-thumb { width: 52px; height: 38px; border-radius: 6px; flex: none; }
+.admin-ic { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: #5b5349; cursor: pointer; }
+.admin-ic:hover { background: #efe6d9; color: #1c1713; }
+.admin-ic.perigo:hover { background: #fbe4e1; color: #b3261e; }
+.admin-ic:disabled { opacity: .4; cursor: default; }
+.admin-ic:focus-visible { outline: 2px solid #1c1713; outline-offset: 1px; }

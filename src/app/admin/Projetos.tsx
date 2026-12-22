@@ -5,6 +5,7 @@ import { aplicarEdicao, projetos, statusRotulo, type Projeto } from "@/content/p
 import { eixos } from "@/content/institucional";
 import { api, deLinhas, deParagrafos, dePares, enviarFoto, linhas, paraPares } from "./api";
 import { Fotos } from "./Fotos";
+import { BotaoIcone, IcEditar, IcVer } from "./Icones";
 
 type Edicoes = Record<string, Partial<Projeto>>;
 
@@ -166,8 +167,8 @@ export function ProjetosPainel({ avisar }: { avisar: (m: string) => void }) {
                 <span>{statusRotulo[p.status]} · {p.fotos.length} fotos {edicoes?.[o.slug] && <i className="admin-selo ok">Editado</i>}</span>
               </div>
               <div className="admin-acoes">
-                <a className="admin-link" href={`/projetos/${o.slug}/`} target="_blank" rel="noopener">Ver</a>
-                <button className="admin-link" onClick={() => abrir(o.slug)} disabled={!edicoes}>Editar</button>
+                <BotaoIcone titulo="Ver no site" href={`/projetos/${o.slug}/`}><IcVer /></BotaoIcone>
+                <BotaoIcone titulo="Editar" onClick={() => abrir(o.slug)} desativado={!edicoes}><IcEditar /></BotaoIcone>
               </div>
             </li>
           );
