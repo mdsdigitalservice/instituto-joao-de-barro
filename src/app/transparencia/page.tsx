@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DOCS, documentos, parcerias } from "@/content/transparencia";
+import { DOCS, carregarDocumentos, parcerias } from "@/content/transparencia";
 import { site } from "@/content/site";
 import { CabecaPagina } from "@/components/CabecaPagina";
 import { Baixar, Chevron, Olho } from "@/components/Icones";
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
 const HOJE = new Date().toISOString().slice(0, 10);
 const br = (d: string) => d.split("-").reverse().join("/");
 
-export default function Transparencia() {
+export default async function Transparencia() {
+  const documentos = await carregarDocumentos();
   return (
     <>
       <CabecaPagina
@@ -36,9 +37,9 @@ export default function Transparencia() {
           </div>
           <ul className="docs">
             {documentos.map((d) => (
-              <li key={d.arquivo} className="doc">
-                <a className="doc-link" href={`${DOCS}/${d.arquivo}.pdf`} data-pdf={d.titulo}>
-                  <span className="doc-capa"><img src={`${DOCS}/capas/${d.arquivo}.jpg`} alt="" loading="lazy" /><span className="doc-olho"><Olho /></span></span>
+              <li key={d.id} className="doc">
+                <a className="doc-link" href={d.pdf} data-pdf={d.titulo}>
+                  <span className="doc-capa">{d.capa ? <img src={d.capa} alt="" loading="lazy" /> : <span className="doc-sem-capa" aria-hidden="true">PDF</span>}<span className="doc-olho"><Olho /></span></span>
                   <span className="doc-txt">
                     <span className="doc-meta">{d.categoria} · {d.data}</span>
                     <span className="doc-tit">{d.titulo}</span>
@@ -46,7 +47,7 @@ export default function Transparencia() {
                     <span className="doc-info">PDF · {d.paginas === 1 ? "1 página" : `${d.paginas} páginas`}</span>
                   </span>
                 </a>
-                <a className="doc-baixar" href={`${DOCS}/${d.arquivo}.pdf`} download aria-label={`Baixar ${d.titulo}`}><Baixar /></a>
+                <a className="doc-baixar" href={d.pdf} download aria-label={`Baixar ${d.titulo}`}><Baixar /></a>
               </li>
             ))}
           </ul>

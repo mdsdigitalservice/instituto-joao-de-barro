@@ -3,6 +3,7 @@ import type { Ambiente } from "./env";
 import { ErroHttp, json, metodoNaoPermitido } from "./http";
 import { enviarMidia, servirMidia } from "./midia";
 import { administrarNoticias, buscar, listar } from "./noticias";
+import { administrarDocumentos, listarDocumentos } from "./documentos";
 import { administrarProjetos, edicoes } from "./projetos";
 
 async function api(request: Request, url: URL, env: Ambiente, ctx: ExecutionContext): Promise<Response> {
@@ -39,15 +40,23 @@ async function api(request: Request, url: URL, env: Ambiente, ctx: ExecutionCont
     return edicoes(env.DB);
   }
 
+  if (caminho === "/api/documentos") {
+    if (method !== "GET") return metodoNaoPermitido("GET");
+    return listarDocumentos(env.DB, true);
+  }
+
+  const adminDocs = /^\/api\/admin\/documentos(?:\/([a-zA-Z0-9-]{1,64}))?$/.exec(caminho);
   const adminProjetos = /^\/api\/admin\/projetos(?:\/([a-z0-9-]{1,120}))?$/.exec(caminho);
   const adminNoticias = /^\/api\/admin\/noticias(?:\/([a-z0-9-]+))?$/.exec(caminho);
-  if (adminNoticias || adminProjetos || caminho === "/api/admin/eu" || caminho === "/api/admin/upload") {
+  if (adminNoticias || adminProjetos || adminDocs || caminho === "/api/admin/eu" || caminho === "/api/admin/upload") {
     if (method !== "GET" && !origemValida) {
       throw new ErroHttp(403, "Origem da solicitação inválida.");
     }
     const email = await exigirSessao(request, env);
-    if (adminNoticias || adminProjetos) {
-      const resposta = adminProjetos
+    if (adminNoticias || adminProjetos || adminDocs) {
+      const resposta = adminDocs
+        ? await administrarDocumentos(request, env.DB, adminDocs[1])
+        : adminProjetos
         ? await administrarProjetos(request, env.DB, adminProjetos[1])
         : await administrarNoticias(request, env.DB, adminNoticias![1]);
       // Notícia ou projeto alterado: pede à Cloudflare para gerar o site de novo (leva uns 2 minutos).

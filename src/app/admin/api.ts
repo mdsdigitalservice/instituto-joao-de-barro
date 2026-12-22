@@ -37,3 +37,11 @@ export const dePares = (t: string): [string, string][] =>
   deLinhas(t).map((l) => { const i = l.indexOf("|"); return i < 0 ? [l, ""] : [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
 export const deParagrafos = (t: string) => t.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
 export const dataBR = (d: string) => d.split("-").reverse().join("/");
+
+export async function enviarPdf(arq: File): Promise<string> {
+  if (arq.type !== "application/pdf") throw new Error("Escolha um arquivo PDF.");
+  if (arq.size > 20 * 1024 * 1024) throw new Error("O PDF passa de 20 MB.");
+  const f = new FormData();
+  f.append("arquivo", arq, "documento.pdf");
+  return (await api("/api/admin/upload", { method: "POST", body: f })).url as string;
+}

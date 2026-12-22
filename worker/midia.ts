@@ -2,7 +2,8 @@ import { ErroHttp, json, limitarCorpo, metodoNaoPermitido } from "./http";
 import type { Ambiente } from "./env";
 
 const LIMITE_ARQUIVO = 8 * 1024 * 1024;
-const TIPOS = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" } as const;
+const LIMITE_PDF = 20 * 1024 * 1024;
+const TIPOS = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "application/pdf": "pdf" } as const;
 type TipoImagem = keyof typeof TIPOS;
 
 function tipoPermitido(tipo: string): tipo is TipoImagem {
@@ -11,6 +12,7 @@ function tipoPermitido(tipo: string): tipo is TipoImagem {
 
 async function assinaturaValida(arquivo: File): Promise<boolean> {
   const bytes = new Uint8Array(await arquivo.slice(0, 12).arrayBuffer());
+  if (arquivo.type === "application/pdf") return String.fromCharCode(...bytes.slice(0, 5)) === "%PDF-";
   if (arquivo.type === "image/jpeg") {
     return bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff;
   }
@@ -27,7 +29,7 @@ export async function enviarMidia(request: Request, bucket: Ambiente["MIDIA"]): 
     throw new ErroHttp(415, "Envie a imagem como formulário multipart.");
   }
 
-  const corpo = limitarCorpo(request, LIMITE_ARQUIVO + 64 * 1024);
+  const corpo = limitarCorpo(request, LIMITE_PDF + 64 * 1024);
   let campos: FormData;
   try {
     campos = await corpo.formData();
@@ -41,9 +43,9 @@ export async function enviarMidia(request: Request, bucket: Ambiente["MIDIA"]): 
   if (arquivos.length !== 1 || !(arquivo instanceof File) || arquivo.size === 0) {
     throw new ErroHttp(400, "Envie uma imagem no campo arquivo.");
   }
-  if (arquivo.size > LIMITE_ARQUIVO) throw new ErroHttp(413, "A imagem excede o limite de 8 MB.");
+  if (arquivo.size > (arquivo.type === "application/pdf" ? LIMITE_PDF : LIMITE_ARQUIVO)) throw new ErroHttp(413, arquivo.type === "application/pdf" ? "O PDF excede o limite de 20 MB." : "A imagem excede o limite de 8 MB.");
   if (!tipoPermitido(arquivo.type) || !(await assinaturaValida(arquivo))) {
-    throw new ErroHttp(415, "Envie uma imagem válida no formato JPEG, PNG ou WebP.");
+    throw new ErroHttp(415, "Envie um arquivo válido: imagem JPEG, PNG, WebP ou PDF.");
   }
 
   const chave = `${crypto.randomUUID()}.${TIPOS[arquivo.type]}`;
@@ -54,7 +56,7 @@ export async function enviarMidia(request: Request, bucket: Ambiente["MIDIA"]): 
 export async function servirMidia(request: Request, bucket: Ambiente["MIDIA"], chave: string): Promise<Response> {
   if (request.method !== "GET" && request.method !== "HEAD") return metodoNaoPermitido("GET, HEAD");
   const naoEncontrada = new ErroHttp(404, "Imagem não encontrada.");
-  if (!/^[a-f0-9-]{36}\.(?:jpg|png|webp)$/.test(chave)) throw naoEncontrada;
+  if (!/^[a-f0-9-]{36}\.(?:jpg|png|webp|pdf)$/.test(chave)) throw naoEncontrada;
   const imagem = request.method === "GET" ? await bucket.get(chave) : null;
   const arquivo = request.method === "HEAD" ? await bucket.head(chave) : imagem;
   if (!arquivo) throw naoEncontrada;
