@@ -540,6 +540,10 @@ html.menu-aberto .cookies, html.leitor-aberto .cookies { display: none; }
 
 .noticia-sub { font-family: var(--f-titulo); font-weight: 700; font-size: clamp(20px, 2vw, 24px); line-height: 1.25; margin: 1.6em 0 0.6em; text-wrap: balance; }
 .prosa .noticia-sub + p { margin-top: 0; }
+.prosa ul { margin: 0.6em 0 1em; padding-left: 1.3em; list-style: disc; }
+.prosa li + li { margin-top: 0.3em; }
+.prosa li::marker { color: var(--marrom); }
+.prosa ul + p { margin-top: 1em; }
 
 /* Notícias na página inicial: cartões horizontais (foto à esquerda, texto à direita) */
 .home-noticias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }

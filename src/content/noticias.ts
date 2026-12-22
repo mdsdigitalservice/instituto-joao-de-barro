@@ -6,12 +6,57 @@ export type Noticia = {
   data: string; // AAAA-MM-DD
   titulo: string;
   resumo: string;
-  paragrafos: string[]; // "## " no início vira intertítulo
+  paragrafos: string[]; // "## " no início vira intertítulo; "- " vira item de lista
   capa: { arquivo: string; legenda: string };
   fotos: string[]; // além da capa
 };
 
 export const noticias: Noticia[] = [
+  {
+    "slug": "instituto-joao-de-barro-realiza-acao-de-natal-no-projeto-men",
+    "data": "2026-12-21",
+    "titulo": "Instituto João de Barro realiza ação de Natal no projeto Meninos da Guia",
+    "resumo": "Iniciativa mobilizou parceiros e voluntários para a arrecadação de brinquedos e bolas de futebol, beneficiando um projeto que atende aproximadamente 75 crianças e adolescentes no Distrito da Guia, em Cuiabá (MT).",
+    "paragrafos": [
+      "Na noite de segunda-feira (21/12), o Instituto João de Barro realizou uma ação de Natal junto ao projeto Meninos da Guia, localizado no Distrito da Guia, em Cuiabá, Mato Grosso. A iniciativa contou com a entrega de brinquedos doados pela Universidade Federal de Mato Grosso (UFMT) e de bolas de futebol arrecadadas com a colaboração de amigos e voluntários do Instituto.",
+      "O projeto atende aproximadamente 75 crianças e adolescentes, com idades entre 5 e 17 anos, distribuídos nas seguintes faixas etárias:",
+      "- De 5 a 10 anos: 20 crianças.",
+      "- De 11 a 13 anos: 30 participantes.",
+      "- De 14 a 17 anos: aproximadamente 25 adolescentes.",
+      "As atividades esportivas são desenvolvidas de segunda a quinta-feira, sob a orientação do professor conhecido como Biro-Biro, que realiza um importante trabalho de acolhimento e acompanhamento das crianças e adolescentes da comunidade, utilizando o futebol como instrumento de formação, convivência e inclusão social.",
+      "## Arrecadação e destinação das doações",
+      "Para a realização da ação de Natal, o Instituto João de Barro contou com duas frentes de arrecadação:",
+      "Doação do Departamento de Engenharia Sanitária e Ambiental da Universidade Federal de Mato Grosso (UFMT):",
+      "- 15 brinquedos destinados aos meninos.",
+      "- 15 brinquedos destinados às meninas.",
+      "Arrecadação realizada com a colaboração de amigos e voluntários do Instituto João de Barro:",
+      "- 50 bolas de futebol de capotão pequenas.",
+      "- 30 bolas de futebol de capotão grandes.",
+      "Ao todo, foram arrecadados 110 itens, sendo 30 brinquedos doados pela UFMT e 80 bolas de futebol arrecadadas por meio da mobilização de amigos e voluntários, destinados à ação de Natal no projeto Meninos da Guia.",
+      "A atividade contou com registros fotográficos, integrando as ações de transparência institucional e comprovação da destinação das doações recebidas.",
+      "## Agradecimento aos parceiros e voluntários",
+      "O Instituto João de Barro agradece ao Departamento de Engenharia Sanitária e Ambiental da Universidade Federal de Mato Grosso (UFMT) pela doação dos 30 brinquedos e pela contribuição para a realização desta ação de Natal.",
+      "O Instituto também agradece, especialmente, aos amigos e voluntários que colaboraram com a arrecadação das bolas de futebol e participaram da mobilização:",
+      "- Ricardo Prado",
+      "- Fabiano Goes",
+      "- Marcos Arantes",
+      "- Matheus Arantes",
+      "- Marcos Oliveira Campos",
+      "- Fabio Aquarelli",
+      "- Celso Novais",
+      "- Denise Araújo",
+      "- Fernanda D. Neves Bueno",
+      "O reconhecimento se estende ao professor Biro-Biro pela receptividade, dedicação e pelo importante trabalho desenvolvido continuamente junto às crianças e adolescentes da comunidade.",
+      "A iniciativa reafirma o compromisso do Instituto João de Barro com a responsabilidade social, a transparência na destinação das doações recebidas e o fortalecimento de projetos comunitários que promovem o acesso ao esporte e ao lazer em Mato Grosso."
+    ],
+    "capa": {
+      "arquivo": "noticias/instituto-joao-de-barro-realiza-acao-de-natal-no-projeto-men/01.jpg",
+      "legenda": "Crianças e adolescentes do projeto Meninos da Guia com voluntários do Instituto João de Barro na ação de Natal, no Distrito da Guia, em Cuiabá."
+    },
+    "fotos": [
+      "noticias/instituto-joao-de-barro-realiza-acao-de-natal-no-projeto-men/02.jpg"
+    ]
+  },
   {
     "slug": "doacao-fraldas-lar-dos-idosos-pocone",
     "data": "2026-12-21",
